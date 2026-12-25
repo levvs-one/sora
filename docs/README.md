@@ -3,9 +3,21 @@
 ## Пользователям
 
 - [Установка, обновление и удаление](install.md)
-- [Как пользоваться](usage.md)
+- [Начало работы](getting-started.md)
+- [Серверы и подписки](servers.md)
+- [Режимы, защита и ядра](modes.md)
+- [Маршруты, правила и DNS](routing.md)
+- [Обход блокировок без VPN](bypass.md)
+- [Протоколы](protocols.md)
+- [Sora на Android](android.md)
+- [Несколько устройств и резервная копия](devices.md)
+- [Расширения](extensions-user.md)
+- [Проверки и диагностика](checks.md)
+- [Все настройки](settings.md)
 - [Частые вопросы](faq.md)
 - [Если что-то не работает](troubleshooting.md)
+
+[English](en/getting-started.md)
 
 ## Провайдерам
 
@@ -13,11 +25,11 @@
 
 ## Авторам расширений
 
-- [Расширения: manifest v1](extensions.md) (in English)
-- [Расширения: первое расширение за 10 минут](extensions-quickstart.md) (in English)
-- [Расширения: API `window.soraExt`](extensions-api.md) (in English)
-- [Расширения: cookbook](extensions-cookbook.md) (in English)
-- [Расширения: dev-режим](extensions-devmode.md) (in English)
+- [Расширения: manifest v1](ru/extensions.md)
+- [Расширения: первое расширение за 10 минут](ru/extensions-quickstart.md)
+- [Расширения: API `window.soraExt`](ru/extensions-api.md)
+- [Расширения: cookbook](ru/extensions-cookbook.md)
+- [Расширения: dev-режим](ru/extensions-devmode.md)
 - [Политика поэтапного обновления](update-rollout.md)
 
 ## Безопасность

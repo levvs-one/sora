@@ -1,0 +1,123 @@
+# Install, update and remove
+
+Installing with one command trusts the HTTPS download of the script itself. If OpenSSL 3 or minisign is available, the script also checks the manifest signature against the pinned key of the Sora team. Without them it says plainly that it relies on HTTPS and checksums. The installed verifier, app updates and rollback always require signed metadata. Details are in the [signature contract](../security/release-signatures.md#initial-installation).
+
+## Windows
+
+You need 64-bit Windows 10 version 1809 or newer, or Windows 11.
+
+PowerShell:
+
+```powershell
+irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
+```
+
+The script checks the manifest with whatever tool is available, then downloads the installer and checks its hash and size. Any error stops the installation before the UAC prompt. If everything is fine, Windows asks for administrator rights to install the service.
+
+For a manual installation, first authenticate the installer through an independent trusted channel, or with a previously authenticated verifier and the signed manifest, as described in the [signature contract](../security/release-signatures.md#initial-installation). Downloading the installer and its hash from the [releases](https://github.com/levvs-one/sora/releases) page alone does not prove who made it. The installer speaks Russian on a Russian Windows and English otherwise. It asks for the folder, desktop and Start menu shortcuts, starting with Windows (only on the first installation, later it is an app setting) and `happ://` links. The last option appears only if nothing opens Happ links yet, so Sora never touches an installed Happ.
+
+For administrators:
+
+| Parameter | What it does |
+| --- | --- |
+| `/SILENT`, `/VERYSILENT` | no wizard; with `/VERYSILENT` no progress window either. Sora opens after a silent installation |
+| `/SUPPRESSMSGBOXES` | no questions or messages, default answers |
+| `/NORESTART` | do not restart |
+| `/DIR="C:\Programs\Sora"` | the folder; an update keeps the previous one |
+| `/TASKS="desktopicon,startmenuicon,autostart"` | chosen options: `desktopicon`, `startmenuicon`, `autostart`, `happlinks`; those not listed are off |
+| `/LANG=ru`, `/LANG=en` | wizard language |
+| `/LOG="C:\sora-setup.log"` | installation log |
+
+Exit codes: `0` is success, `10` means Sora is installed but the service did not start (the core's error is in the log), the other Inno Setup codes are described in [its help](https://jrsoftware.org/ishelp/index.php?topic=setupexitcodes). Example: `Sora-Setup-1.2.7-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="startmenuicon"`.
+
+What is installed:
+
+| Where | What |
+| --- | --- |
+| `C:\Program Files\Sora` | the app |
+| `C:\Program Files\Sora\core` | the `sora-core.exe` service and the sing-box, Xray and mihomo engines |
+| `C:\ProgramData\Sora` | service data: subscriptions and keys, encrypted |
+| the `SoraCore` service | starts with Windows, restarts after a failure |
+
+The installer has no Authenticode signature, so SmartScreen may show a warning: press “More info”, then “Run anyway”. `Get-FileHash` alone checks integrity against the expected hash from `SHA256SUMS`, but does not prove who made the file:
+
+```powershell
+Get-FileHash .\Sora-Setup-*-x64.exe
+```
+
+To update, run an authenticated installer of the new version over the old one, or repeat the command from the start of this section. The installer closes Sora and stops the service; subscriptions and settings stay. If the version is older than the installed one, the wizard says so in its title.
+
+To remove Sora, open Settings, Apps, Sora. This removes the service, the firewall rule for sync and the strict kill switch if it was on. The engines close the Sora adapter themselves when the service stops. The uninstaller asks whether to keep settings and servers (`C:\ProgramData\Sora`, `%APPDATA%\Sora`); a silent removal keeps them, and `unins000.exe /VERYSILENT /DELETEDATA` deletes them too.
+
+The new version does not support Windows 7. A separate client for old Windows is developed in [`sora-legacy`](https://github.com/levvs-one/sora-legacy).
+
+## Linux
+
+Packages are built for Debian and Ubuntu (.deb), Fedora and openSUSE (.rpm) and Arch (.pkg.tar.zst).
+
+```sh
+curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
+```
+
+You need curl 8.4 or newer. The script detects the distribution, architecture and package manager (apt, dnf, zypper or pacman), checks the signature with an available system tool, then downloads both packages, compares the hashes and installs them through `sudo`. If an available verifier rejects the files, the installation stops. The commands below assume that the packages are already authenticated.
+
+You need both packages:
+
+- `sora-core`: the service, the sing-box, Xray and mihomo engines, zapret;
+- `sora`: the app, which depends on `sora-core` of the same version.
+
+Since version 1.1.3 every release has both pairs, for amd64 and for ARM64, and the script picks the pair for your architecture. 32-bit ARM is not supported.
+
+By hand, for example on Arch:
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+sudo pacman -U sora-core-1.7.1-1-x86_64.pkg.tar.zst sora-1.7.1-1-x86_64.pkg.tar.zst
+```
+
+On Debian and Ubuntu:
+
+```sh
+sudo apt install ./sora-core_1.7.1_amd64.deb ./sora_1.7.1_amd64.deb
+```
+
+On Fedora:
+
+```sh
+sudo dnf install ./sora-core-1.7.1-1.x86_64.rpm ./sora-1.7.1-1.x86_64.rpm
+```
+
+On openSUSE:
+
+```sh
+sudo zypper install --allow-unsigned-rpm ./sora-core-1.7.1-1.x86_64.rpm ./sora-1.7.1-1.x86_64.rpm
+```
+
+What is installed:
+
+| Where | What |
+| --- | --- |
+| `/usr/bin/sora` | the app (its files are in `/usr/lib/sora/app`) |
+| `/usr/bin/sora-core` | the service |
+| `/usr/lib/sora/engines` | engines and the geoip and geosite databases |
+| `/usr/lib/systemd/system/sora-core.service` | the systemd service |
+| `/var/lib/sora` | service data |
+| `/run/sora/core.sock` | the socket the app uses to talk to the service |
+
+After installation the package creates the `sora` user and starts the service. The app connects to it without a password if you are sitting at the computer (polkit checks this). On a machine without polkit, add yourself to the `sora` group:
+
+```sh
+sudo usermod -aG sora $USER
+```
+
+To update, repeat the installation command or install the new packages. To remove: `curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh -s -- --uninstall`, or `sudo apt remove sora sora-core`, `sudo dnf remove sora sora-core`, `sudo pacman -R sora sora-core`. Settings in your home folder stay.
+
+The tray icon appears on panels that support StatusNotifierItem: KDE, GNOME with the AppIndicator extension, Waybar with the `tray` module, XFCE and others. Without a tray, closing the window closes only the interface, and the connection keeps running in the service.
+
+## Android
+
+You need Android 8 or newer on an ARM64 processor.
+
+Download `Sora-*-android-arm64.apk` from the [releases page](https://github.com/levvs-one/sora/releases/latest), open the file on the phone and allow installation from this source. If the phone does not ask, open its settings, Apps, Special app access, Install unknown apps and allow it for your browser or file manager. The names differ a little between manufacturers. On the first connection Android asks for permission to use a VPN.
+
+Updates arrive in the app itself: it checks the package signature and hands the package to the system installer. Remove it like any other app; its subscriptions and settings go with it.
