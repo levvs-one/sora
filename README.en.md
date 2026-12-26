@@ -34,7 +34,7 @@ curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh
 
 **Android 8 and newer.** Download the `arm64.apk` file from the [releases page](https://github.com/levvs-one/sora/releases/latest) and open it on the phone.
 
-**Windows 7, 8, 8.1, Android 7 and 32-bit phones** have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy).
+**Windows 7, 8, 8.1, Android 7 and 32-bit phones** have an app of their own, [Sora Legacy](https://legacy.sora.it.com/en/).
 
 The Windows installer has no certificate yet, so SmartScreen may warn about an unknown publisher. [Installation](docs/en/install.md) explains how to check the signature of the files.
 

@@ -4,7 +4,7 @@ Installing with one command trusts the HTTPS download of the script itself. If O
 
 ## Windows
 
-You need 64-bit Windows. For Windows 10 version 1809 and newer and Windows 11, use the command below. Windows 7 SP1, 8 and 8.1 have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md).
+You need 64-bit Windows. For Windows 10 version 1809 and newer and Windows 11, use the command below. Windows 7 SP1, 8 and 8.1 have an app of their own, [Sora Legacy](https://legacy.sora.it.com/en/).
 
 The drivers of the TUN and Zapret modes in Sora Legacy are signed with SHA-2, which Windows 7 accepts only with updates from Microsoft. If they are missing, the installer offers KB4490628 and KB4474419: it downloads them from Microsoft's server, checks the hash and asks for a restart. Without them the Proxy mode works. On the first TUN connection Windows 7 asks once what kind of network it is; choose Public network.
 
@@ -116,7 +116,7 @@ The tray icon appears on panels that support StatusNotifierItem: KDE, GNOME with
 
 ## Android
 
-You need Android 8 or newer and a 64-bit ARM processor. Android 7 and 32-bit phones have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md).
+You need Android 8 or newer and a 64-bit ARM processor. Android 7 and 32-bit phones have an app of their own, [Sora Legacy](https://legacy.sora.it.com/en/).
 
 Download the file from the [releases page](https://github.com/levvs-one/sora/releases/latest), open the file on the phone and allow installation from this source. If the phone does not ask, open its settings, Apps, Special app access, Install unknown apps and allow it for your browser or file manager. The names differ a little between manufacturers. On the first connection Android asks for permission to use a VPN.
 
