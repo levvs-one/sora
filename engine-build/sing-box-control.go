@@ -6,9 +6,9 @@ package clashapi
 
 import "strings"
 
-func controlNetwork(address string) string {
+func controlNetwork(address, network string) string {
 	if strings.HasPrefix(address, "/") {
 		return "unix"
 	}
-	return "tcp"
+	return network
 }

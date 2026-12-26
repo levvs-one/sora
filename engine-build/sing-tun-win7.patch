@@ -1,0 +1,17 @@
+--- a/tun_windows.go
++++ b/tun_windows.go
+@@ -75,6 +75,14 @@
+ 
+ func (t *NativeTun) configure() error {
+ 	luid := winipcfg.LUID(t.adapter.LUID())
++	// Before the addresses: Windows 7 checks each one for duplicates as it
++	// comes, hears its own question and reports an address conflict.
++	for _, family := range []winipcfg.AddressFamily{windows.AF_INET, windows.AF_INET6} {
++		if inetIf, err := luid.IPInterface(family); err == nil {
++			inetIf.DadTransmits = 0
++			_ = inetIf.Set()
++		}
++	}
+ 	if len(t.options.Inet4Address) > 0 {
+ 		err := luid.SetIPAddressesForFamily(winipcfg.AddressFamily(windows.AF_INET), t.options.Inet4Address)
+ 		if err != nil {

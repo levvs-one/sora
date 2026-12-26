@@ -20,7 +20,7 @@ VPN-клиент для Windows, Android и Linux.<br>Вставьте ссыл�
 
 ## Установка
 
-**Windows 10 и 11.** Скачайте [установщик](https://github.com/levvs-one/sora/releases/latest) или выполните в PowerShell:
+**Windows 10 и 11, 64 бита.** Скачайте [установщик](https://github.com/levvs-one/sora/releases/latest) или выполните в PowerShell:
 
 ```powershell
 irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
@@ -32,9 +32,11 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
 ```
 
-**Android 8 и новее.** Скачайте файл `.apk` со [страницы релизов](https://github.com/levvs-one/sora/releases/latest) и откройте его на телефоне.
+**Android 8 и новее.** Скачайте файл `arm64.apk` со [страницы релизов](https://github.com/levvs-one/sora/releases/latest) и откройте его на телефоне.
 
-Установщик Windows пока без сертификата, поэтому SmartScreen может предупредить о неизвестном издателе. Как проверить подпись файлов, написано в [установке](docs/install.md). Для Windows 7 и старых телефонов готовится [Sora Legacy](https://github.com/levvs-one/sora-legacy).
+**Windows 7, 8, 8.1, Android 7 и 32-битные телефоны.** Для них есть отдельное приложение [Sora Legacy](https://github.com/levvs-one/sora-legacy).
+
+Установщик Windows пока без сертификата, поэтому SmartScreen может предупредить о неизвестном издателе. Как проверить подпись файлов, написано в [установке](docs/install.md).
 
 ## Что умеет
 

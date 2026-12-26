@@ -20,7 +20,7 @@ A VPN client for Windows, Android and Linux.<br>Paste a subscription link and pr
 
 ## Install
 
-**Windows 10 and 11.** Download the [installer](https://github.com/levvs-one/sora/releases/latest) or run this in PowerShell:
+**64-bit Windows 10 and 11.** Download the [installer](https://github.com/levvs-one/sora/releases/latest) or run this in PowerShell:
 
 ```powershell
 irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
@@ -32,9 +32,11 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
 ```
 
-**Android 8 and newer.** Download the `.apk` file from the [releases page](https://github.com/levvs-one/sora/releases/latest) and open it on the phone.
+**Android 8 and newer.** Download the `arm64.apk` file from the [releases page](https://github.com/levvs-one/sora/releases/latest) and open it on the phone.
 
-The Windows installer has no certificate yet, so SmartScreen may warn about an unknown publisher. [Installation](docs/en/install.md) explains how to check the signature of the files. [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md) for Windows 7 and old phones is on its way.
+**Windows 7, 8, 8.1, Android 7 and 32-bit phones** have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy).
+
+The Windows installer has no certificate yet, so SmartScreen may warn about an unknown publisher. [Installation](docs/en/install.md) explains how to check the signature of the files.
 
 ## What it does
 

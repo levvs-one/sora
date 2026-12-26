@@ -16,13 +16,28 @@ xray      windows-amd64  1262522266337b824f07beb8e1375786b437683b3890105469088f8
 # legacy-windows-7 and Xray's win7.
 sing-box  win7-386  bb4da45c382f10dc94e328eea7580353114fb3c1b078d0b1cbf5c8ae1b61d30f  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-windows-386-legacy-windows-7.zip
 xray      win7-386       48a8b160a0f45d21bd56aa81d74c2420758fa72abac75b4b6faf45767c5ef48f  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-32.zip
+# Windows 7 SP1 to 8.1, 64-bit. The engines are built from their pinned sources
+# with the patched Go below, which keeps the current Go running on Windows older
+# than 10, and go-win7.patch. Xray's own build, which lacks that patch and needs
+# KB2533623, gives only its geo databases.
+xray      win7-amd64     df87ef380c58d3e2286b4e49834f4b6a4819a8155ebf9124b4610b0d8148af7e  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-64.zip
+go-win7   host-linux-amd64    066b2d4a478279c9fb7b8f4bb6ad006d948b24e3207b0483bc7f14df7827c66e  https://github.com/XTLS/go-win7/releases/download/patched-1.27.5/go-for-win7-linux-amd64.zip
+go-win7   host-windows-amd64  7333ce86054fd25c74526968ffa8753b3a9a21656baf20afdeb59f95cf971bcc  https://github.com/XTLS/go-win7/releases/download/patched-1.27.5/go-for-win7-windows-amd64.zip
+# The roots of Mozilla its programs trust first: those systems know old ones only.
+# The app carries the same file, app/assets/roots.pem.
+roots     win7  e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12  https://curl.se/ca/cacert-2026-12-03.pem
+# What lets the app itself run there: flutter_windows.dll of the pinned Flutter,
+# built by the flutter-engine branch of sora-legacy, and YY-Thunks (MIT), which
+# stands in for the functions these systems lack. A new Flutter needs a new DLL.
+flutter    windows7  50044ed4015d0d156de46ebafb73972b8cf09a25b7c29174cecb33f075424725  https://github.com/levvs-one/sora-legacy/releases/download/flutter-engine-3.47.6-1/flutter-windows7-x64.zip
+yy-thunks  windows7  4dc68ec8784e0afed7284e4393aec672873608161c3a5ae52faf618875d95b81  https://github.com/Chuyu-Team/YY-Thunks/releases/download/v1.2.3/YY-Thunks-Objs.zip
 # Android. Each archive is the upstream android build of the same version. The
 # sing-box line pins a commit of its repository, whose tree fixes the submodules
 # too: sing-box needs its platform file to run under a VpnService.
 xray      android-arm64  edcefc25b9b3195b11e18624c8269a969d6aabc39c6298a9a5ab29de15d46f3b  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-android-arm64-v8a.zip
 xray      android-amd64  48c266cdb9660dade968814e2f91d84e6aff534b7c3762ca3e385fb8aa475bd8  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-android-amd64.zip
-byedpi    android-arm64  d5806504e159e8119ede5af1164a609251b0520cd4483a7db611b6d238b9404b  https://github.com/hufrea/byedpi/releases/download/v0.17.3/byedpi-17.3-aarch64.tar.gz
-byedpi    android-amd64  98f73c32eacb571ebd88d790f6376ed9e70f02d44c1fe862472ecea75cd7117d  https://github.com/hufrea/byedpi/releases/download/v0.17.3/byedpi-17.3-x86_64.tar.gz
+xray      source  d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d  https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz
+byedpi    source  0a9cb8585554c68c3e2be88c33c9bf6f99f8e8c7f54b362285adab99e262566c  https://codeload.github.com/hufrea/byedpi/tar.gz/refs/tags/v0.17.3
 sing-box  android-source  f1bac271853eaf13398ce1030c948aebc3aed2e1  https://github.com/Leadaxe/sing-box-lx#1.14.4-lx.35
 # mihomo, every platform: the tagged source with mihomo-reality.patch, built by
 # mihomo-source.sh, fetch.sh and packaging/android/natives.sh. Windows amd64 is
@@ -35,7 +50,7 @@ mihomo    toolchain  go1.26.11
 mihomo    source  e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028  https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.34.tar.gz
 go1.20    host-linux-amd64    ff445e48af27f93f66bd949ae060d97991c83e11289009d311f25426258f9c44  https://go.dev/dl/go1.20.14.linux-amd64.tar.gz
 go1.20    host-windows-amd64  0e0d0190406ead891d94ecf00f961bb5cfa15ddd47499d2649f12eee80aee110  https://go.dev/dl/go1.20.14.windows-amd64.zip
-# Rule sets for Android, pinned by commit of the rule-set branch.
+# Rule sets shipped with every package, pinned by commit of the rule-set branch.
 rule-set  geosite  c04f75d2272d2f32426dbc79a76641349291c9e0  https://raw.githubusercontent.com/SagerNet/sing-geosite
 rule-set  geoip    eb32cd6ed4a16fcb3bf9a36ccebf28e45716ae84  https://raw.githubusercontent.com/SagerNet/sing-geoip
 # The country database every platform installs over the one in the Xray

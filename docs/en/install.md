@@ -4,7 +4,9 @@ Installing with one command trusts the HTTPS download of the script itself. If O
 
 ## Windows
 
-You need 64-bit Windows 10 version 1809 or newer, or Windows 11.
+You need 64-bit Windows. For Windows 10 version 1809 and newer and Windows 11, use the command below. Windows 7 SP1, 8 and 8.1 have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md).
+
+The drivers of the TUN and Zapret modes in Sora Legacy are signed with SHA-2, which Windows 7 accepts only with updates from Microsoft. If they are missing, the installer offers KB4490628 and KB4474419: it downloads them from Microsoft's server, checks the hash and asks for a restart. Without them the Proxy mode works. On the first TUN connection Windows 7 asks once what kind of network it is; choose Public network.
 
 PowerShell:
 
@@ -24,7 +26,7 @@ For administrators:
 | `/SUPPRESSMSGBOXES` | no questions or messages, default answers |
 | `/NORESTART` | do not restart |
 | `/DIR="C:\Programs\Sora"` | the folder; an update keeps the previous one |
-| `/TASKS="desktopicon,startmenuicon,autostart"` | chosen options: `desktopicon`, `startmenuicon`, `autostart`, `happlinks`; those not listed are off |
+| `/TASKS="desktopicon,startmenuicon,autostart"` | chosen options: `desktopicon`, `startmenuicon`, `autostart`, `happlinks`, and `driverupdates` in Sora Legacy; those not listed are off |
 | `/LANG=ru`, `/LANG=en` | wizard language |
 | `/LOG="C:\sora-setup.log"` | installation log |
 
@@ -48,8 +50,6 @@ Get-FileHash .\Sora-Setup-*-x64.exe
 To update, run an authenticated installer of the new version over the old one, or repeat the command from the start of this section. The installer closes Sora and stops the service; subscriptions and settings stay. If the version is older than the installed one, the wizard says so in its title.
 
 To remove Sora, open Settings, Apps, Sora. This removes the service, the firewall rule for sync and the strict kill switch if it was on. The engines close the Sora adapter themselves when the service stops. The uninstaller asks whether to keep settings and servers (`C:\ProgramData\Sora`, `%APPDATA%\Sora`); a silent removal keeps them, and `unins000.exe /VERYSILENT /DELETEDATA` deletes them too.
-
-The new version does not support Windows 7. A separate client for old Windows is developed in [`sora-legacy`](https://github.com/levvs-one/sora-legacy).
 
 ## Linux
 
@@ -116,8 +116,8 @@ The tray icon appears on panels that support StatusNotifierItem: KDE, GNOME with
 
 ## Android
 
-You need Android 8 or newer on an ARM64 processor.
+You need Android 8 or newer and a 64-bit ARM processor. Android 7 and 32-bit phones have an app of their own, [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md).
 
-Download `Sora-*-android-arm64.apk` from the [releases page](https://github.com/levvs-one/sora/releases/latest), open the file on the phone and allow installation from this source. If the phone does not ask, open its settings, Apps, Special app access, Install unknown apps and allow it for your browser or file manager. The names differ a little between manufacturers. On the first connection Android asks for permission to use a VPN.
+Download the file from the [releases page](https://github.com/levvs-one/sora/releases/latest), open the file on the phone and allow installation from this source. If the phone does not ask, open its settings, Apps, Special app access, Install unknown apps and allow it for your browser or file manager. The names differ a little between manufacturers. On the first connection Android asks for permission to use a VPN.
 
 Updates arrive in the app itself: it checks the package signature and hands the package to the system installer. Remove it like any other app; its subscriptions and settings go with it.

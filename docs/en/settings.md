@@ -9,7 +9,6 @@ Roughly in the same order as in the app. “Reset settings” at the bottom of t
 | Apps (Android) | [which apps go through the VPN](android.md#which-apps-use-the-vpn) | all |
 | Subscriptions | [settings of each subscription](servers.md#subscription-settings) | |
 | Routes | [what goes directly](routing.md#ready-routes) | Everything through VPN |
-| Modes | [mode, engine, kill switch](modes.md) | TUN, Auto, “Internet only through VPN” on |
 | Proxy address | the address for setting up programs by hand. Visible while connected in Proxy mode | |
 | Block ads | [closes advertising domains](routing.md#ad-blocking) | on |
 
@@ -19,7 +18,6 @@ Roughly in the same order as in the app. “Reset settings” at the bottom of t
 | --- | --- | --- |
 | Check for updates | on start and every 12 hours | on |
 | Start with the system | Sora starts when you sign in | off |
-| Connect on start | turns the VPN on when Sora starts | off |
 | Keep in the tray when closed | the close button hides the window | on |
 | Desktop notifications | shown when the window is not in focus | on |
 | Speed in the notification (Android) | the speed under the server name | on |

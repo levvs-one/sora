@@ -1,6 +1,6 @@
 # Sora on Android
 
-You need Android 8 or newer and an ARM64 processor. Installation is described [separately](install.md#android).
+You need Android 8 or newer and a 64-bit ARM processor. Installation is described [separately](install.md#android).
 
 ## Which apps use the VPN
 

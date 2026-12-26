@@ -1,6 +1,7 @@
 # Staged rollout for updates (S11a)
 
-`updates/releases.json` in this repo is the **policy feed** for in-app updates.
+`updates/releases.json` in the public `levvs-one/sora` repository is the **policy feed** for in-app updates.
+Sora Legacy is a separate app with its own releases and its own feed: the same file on the `legacy` branch of `levvs-one/sora-legacy`.
 The client fetches it from
 
 ```

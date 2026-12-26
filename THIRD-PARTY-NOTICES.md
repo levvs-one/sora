@@ -12,7 +12,7 @@ Sora их не изменяет. Архивы ByeDPI отдельно прове
 | --- | --- | --- | --- | --- |
 | sing-box-lx (на базе sing-box 1.14.4) | 1.14.4-lx.35 | Linux, Windows, Android (сборка из исходников, с файлами `packaging/android/sing-box-platform.go`, `sing-box-control.go` и правкой адреса API, см. `packaging/android/natives.sh`) | GPL-3.0-or-later с условием автора о названии | https://github.com/Leadaxe/sing-box-lx/tree/v1.14.4-lx.35 |
 | Xray-core | 26.11.9 | Linux, Windows, Android | MPL-2.0 | https://github.com/XTLS/Xray-core/tree/v26.11.9 |
-| mihomo | 1.19.34 | Linux, Windows, Android: сборка из исходников с правкой версии клиента REALITY ([`engine-build/mihomo-reality.patch`](engine-build/mihomo-reality.patch), сборка [`engine-build/mihomo-source.sh`](engine-build/mihomo-source.sh)); на Android ещё с тегом cmfa | GPL-3.0 | https://github.com/MetaCubeX/mihomo/tree/v1.19.34 |
+| mihomo | 1.19.34 | Linux, Windows, Windows 7 (правка [`engine-build/sing-tun-win7.patch`](engine-build/sing-tun-win7.patch), Go из [`engine-build/go-win7.sh`](engine-build/go-win7.sh)), Android: сборка из исходников с правкой версии клиента REALITY ([`engine-build/mihomo-reality.patch`](engine-build/mihomo-reality.patch), сборка [`engine-build/mihomo-source.sh`](engine-build/mihomo-source.sh)); на Android ещё с тегом cmfa | GPL-3.0 | https://github.com/MetaCubeX/mihomo/tree/v1.19.34 |
 | v2fly geoip (база стран `geoip.dat`) | 202611080027 | Linux, Windows, Android | CC-BY-SA-4.0 | https://github.com/v2fly/geoip/tree/202611080027 |
 | olcrtc | f3ad8fb7c0d0fa981423f83269526fa94077c23d | Linux amd64/arm64, Windows amd64 | WTFPL 2 | https://github.com/openlibrecommunity/olcrtc/tree/f3ad8fb7c0d0fa981423f83269526fa94077c23d |
 | ByeDPI | 0.17.3 | Linux amd64/arm64, Windows amd64, Android | MIT | https://github.com/hufrea/byedpi/tree/v0.17.3 |
@@ -655,3 +655,81 @@ SOFTWARE.
 `app/assets/platforms/linux.svg`, `apple.svg` and `android.svg` come from
 Simple Icons 16.36.0 (https://simpleicons.org), CC0-1.0. The marks themselves
 remain trademarks of their owners and only name the systems an extension runs on.
+
+`app/assets/apps/*.svg` name the apps a mode carries: `steam.svg` comes from
+Simple Icons, the rest from gilbarbara/logos, both CC0-1.0. The marks remain
+trademarks of their owners.
+
+## Резервная копия настроек
+
+Файл резервной копии шифрует age (режим пароля: scrypt и ChaCha20-Poly1305).
+
+### age (BSD-3-Clause)
+
+Источник: https://github.com/FiloSottile/age/tree/v1.3.2
+
+```text
+Copyright 2019 The age Authors
+Copyright 2019 Google LLC
+Copyright 2022 Filippo Valsorda
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of the age project nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### hpke (BSD-3-Clause)
+
+Источник: https://github.com/FiloSottile/hpke/tree/v0.4.0
+
+```text
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```

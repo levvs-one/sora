@@ -1,6 +1,6 @@
 # Modes, protection and engines
 
-Switch the mode on the home screen, under the connect button. The engine and protection are in “Modes”: open it with the sliders button next to the switch, or through Settings, “Modes”.
+Switch the mode on the home screen, under the connect button. The engine and protection are in “Modes”: open it with the sliders button next to the switch.
 
 ## Modes
 

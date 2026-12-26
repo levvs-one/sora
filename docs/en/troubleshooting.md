@@ -49,7 +49,7 @@ The app and the service come from different releases. On Linux update both packa
 
 ## The connection does not start
 
-- “The server did not respond in time” and “The connection to the server did not open or was cut off”: the server cannot be reached from your network. Choose another one or “Fastest”. If your internet provider is blocking it, turn on “TLS fragmentation”.
+- “The server did not respond in time” and “The connection to the server did not open or was cut off”: the server cannot be reached from your network. Choose another one. If your internet provider is blocking it, turn on “TLS fragmentation”.
 - “The engine for this server is missing”: the settings pin an engine that cannot handle this server. Set the engine to “Auto”.
 - “The selected engine does not support this profile or settings”: choose “Auto”. TLS fragmentation does not work with mihomo.
 - “Server certificate rejected”: the server's certificate is wrong or expired. Write to the provider, and check the date and time on your device.
@@ -75,7 +75,7 @@ The packages install a systemd service. On systems with OpenRC, runit and others
 
 What to try:
 
-- change the server or press “Fastest”: a server may accept the handshake but not pass traffic;
+- change the server: a server may accept the handshake but not pass traffic;
 - turn on “TLS fragmentation”: your provider may be cutting traffic after the connection;
 - check that TUN mode is on: in Proxy mode these two tests are skipped, because a direct connection would go outside the tunnel;
 - if only “Tunnel DNS” fails, check the DNS preset in the settings.

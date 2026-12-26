@@ -4,7 +4,9 @@
 
 ## Windows
 
-Нужна 64-битная Windows 10 версии 1809 или новее, либо Windows 11.
+Нужна 64-битная Windows. Для Windows 10 версии 1809 и новее и Windows 11 подходит команда ниже. Для Windows 7 SP1, 8 и 8.1 есть отдельное приложение [Sora Legacy](https://github.com/levvs-one/sora-legacy).
+
+Драйверы режимов TUN и Zapret в Sora Legacy подписаны SHA-2, а Windows 7 принимает такую подпись только с обновлениями Microsoft. Если их нет, установщик предлагает KB4490628 и KB4474419: скачивает их с сервера Microsoft, сверяет хеш и просит перезагрузку. Без них работает режим «Прокси». При первом подключении в TUN Windows 7 один раз спросит, какая это сеть, выберите «Общественная сеть».
 
 PowerShell:
 
@@ -24,7 +26,7 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 | `/SUPPRESSMSGBOXES` | без вопросов и сообщений, ответы по умолчанию |
 | `/NORESTART` | не перезагружать |
 | `/DIR="C:\Programs\Sora"` | папка; при обновлении остаётся прежняя |
-| `/TASKS="desktopicon,startmenuicon,autostart"` | выбор пунктов: `desktopicon`, `startmenuicon`, `autostart`, `happlinks`; неуказанные выключены |
+| `/TASKS="desktopicon,startmenuicon,autostart"` | выбор пунктов: `desktopicon`, `startmenuicon`, `autostart`, `happlinks`, в Sora Legacy ещё `driverupdates`; неуказанные выключены |
 | `/LANG=ru`, `/LANG=en` | язык мастера |
 | `/LOG="C:\sora-setup.log"` | журнал установки |
 
@@ -48,8 +50,6 @@ Get-FileHash .\Sora-Setup-*-x64.exe
 Обновление: используйте удостоверенный установщик новой версии поверх старой или ещё раз выполните команду из начала раздела. Установщик закроет Sora и остановит службу, подписки и настройки сохранятся. Если ставится версия старше установленной, мастер пишет об этом в заголовке.
 
 Удаление: «Параметры», «Приложения», Sora. Удаляются служба, правило брандмауэра для синхронизации и строгий kill switch, если он был включён. Адаптер Sora закрывают сами ядра при остановке службы. Программа удаления спросит, оставить ли настройки и серверы (`C:\ProgramData\Sora`, `%APPDATA%\Sora`); при тихом удалении они остаются, `unins000.exe /VERYSILENT /DELETEDATA` удаляет и их.
-
-Windows 7 новой версией не поддерживается, отдельный клиент для старых Windows разрабатывается в [`sora-legacy`](https://github.com/levvs-one/sora-legacy).
 
 ## Linux
 
@@ -116,7 +116,7 @@ sudo usermod -aG sora $USER
 
 ## Android
 
-Нужен Android 8 или новее на процессоре ARM64.
+Нужен Android 8 или новее и 64-битный процессор ARM. Для Android 7 и 32-битных телефонов есть отдельное приложение [Sora Legacy](https://github.com/levvs-one/sora-legacy).
 
 Скачайте `Sora-*-android-arm64.apk` со [страницы релизов](https://github.com/levvs-one/sora/releases/latest), откройте файл на телефоне и разрешите установку из этого источника. Если запроса нет, откройте настройки телефона, «Приложения», «Специальный доступ», «Установка неизвестных приложений» и разрешите её браузеру или файловому менеджеру. Названия у производителей немного отличаются. При первом подключении Android спросит разрешение на VPN.
 

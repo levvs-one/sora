@@ -16,7 +16,7 @@ A subscription link works like a password. Whoever has it uses your plan. The QR
 
 ## Choosing a server
 
-Press the server row. If the VPN is on, Sora reconnects by itself. “Fastest” takes the server with the lowest delay.
+Press the server row. If the VPN is on, Sora reconnects by itself. Until you choose one, Sora takes the server with the lowest delay.
 
 Servers of one subscription with the same name are shown as one row, and Sora chooses among them. How a provider sets this up is described [separately](providers.md#groups-through-server-names).
 

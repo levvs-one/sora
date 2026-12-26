@@ -10,6 +10,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net"
 	"net/netip"
@@ -17,6 +18,7 @@ import (
 	"strconv"
 	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"github.com/sagernet/sing-box/adapter"
@@ -112,10 +114,51 @@ func (*platform) RequestPermissionForWIFIState() error { return nil }
 
 func (*platform) ReadWIFIState(context.Context) adapter.WIFIState { return adapter.WIFIState{} }
 
-func (*platform) UsePlatformConnectionOwnerFinder() bool { return false }
+// An app left out of the VPN can still bind a socket to the adapter and learn
+// the server's address through it. Android tells only the app that owns the VPN
+// whose socket a connection is, so each new one is put to it.
+func (*platform) UsePlatformConnectionOwnerFinder() bool {
+	answer, err := askHost(map[string]any{"op": "rules"})
+	return err != nil || answer.Guarded
+}
 
-func (*platform) FindConnectionOwner(*adapter.FindConnectionOwnerRequest) (*adapter.ConnectionOwner, error) {
-	return nil, errNotOnAndroid
+func (*platform) FindConnectionOwner(request *adapter.FindConnectionOwnerRequest) (*adapter.ConnectionOwner, error) {
+	answer, err := askHost(map[string]any{
+		"op": "owner", "protocol": request.IpProtocol,
+		"source": request.SourceAddress, "sourcePort": request.SourcePort,
+		"destination": request.DestinationAddress, "destinationPort": request.DestinationPort,
+	})
+	if err != nil || !answer.Allowed {
+		return &adapter.ConnectionOwner{UserId: deniedOwner}, nil
+	}
+	return nil, errAllowedOwner
+}
+
+// deniedOwner stands for every app the VPN must not carry. The core's config
+// refuses it (singbox.deniedOwner), and the DNS fast path skips it.
+const deniedOwner = 2147483647
+
+var errAllowedOwner = errors.New("carried by the VPN")
+
+const hostTimeout = 2 * time.Second
+
+type hostAnswer struct {
+	Guarded bool `json:"guarded"`
+	Allowed bool `json:"allowed"`
+}
+
+func askHost(request map[string]any) (hostAnswer, error) {
+	var answer hostAnswer
+	conn, err := net.DialTimeout("unix", "@"+os.Getenv("SORA_VPN_HOST"), hostTimeout)
+	if err != nil {
+		return answer, err
+	}
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(hostTimeout))
+	if err := json.NewEncoder(conn).Encode(request); err != nil {
+		return answer, err
+	}
+	return answer, json.NewDecoder(conn).Decode(&answer)
 }
 
 func (*platform) UsePlatformWIFIMonitor() bool { return true }

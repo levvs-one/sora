@@ -6,7 +6,7 @@ Sora connects your computer or phone to a VPN server. Sora has no servers of its
 
 1. [Install Sora](install.md) and open it. On the first start a five-step guide shows the essentials. To see it again, open Settings, “Show guide again”.
 2. Press the plus above the server list and choose what to add: a subscription, your own server, a ready config or a QR code. A copied subscription link is filled in for you.
-3. Choose “Fastest” or a particular server.
+3. Choose a server.
 4. Press the round button. Android asks for permission to use a VPN once.
 5. Open any site that shows your IP address. It should show the address of the VPN server, not yours.
 
@@ -38,7 +38,7 @@ On a computer the sections are in the side panel. Android has four tabs at the b
 
 On a computer a background service runs the VPN, separately from the window. You can close the window and the connection stays. The “Keep in the tray when closed” setting decides what the close button does. From the tray menu you can connect, choose a server and quit. Quitting Sora turns the VPN off.
 
-To have the VPN turn on by itself, enable “Start with the system” and “Connect on start”.
+Sora never turns the VPN on by itself, only when you press the button. The exception on Android is “Always-on VPN” in the system settings.
 
 On Android the VPN keeps working after you close the app. You can control it from the notification, the quick settings tile and the widget.
 

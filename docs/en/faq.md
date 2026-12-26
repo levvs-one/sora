@@ -50,9 +50,9 @@ Sora installers have no Authenticode signature. Press “More info”, then “R
 
 The `sora-core` service keeps the VPN alive independently of the app window: it stores and updates subscriptions on schedule, starts and restarts engines, turns on the kill switch and reports the state to the app. You can close the window and the connection keeps working.
 
-## How does Sora differ from sora-legacy?
+## How does Sora differ from Sora Legacy?
 
-`sora-legacy` is a separate repository and project: a client for old systems, such as Windows 7, which the new Sora does not support. It develops on its own; new features are made in this repository.
+[Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md) is a separate app for Windows 7 SP1, 8, 8.1, Android 7 and 32-bit phones. The features are the same, the releases and updates are not shared: Sora never updates to Sora Legacy, nor the other way round.
 
 ## What is a kill switch and why do I need it?
 
@@ -80,7 +80,7 @@ Both packages, `sora-core` and the `sora` app, are built for Linux ARM64. The on
 
 ## Is there an Android app?
 
-Yes, for Android 8 and newer on ARM64. Its features and differences from a computer are on a [separate page](android.md).
+Yes, for Android 8 and newer on 64-bit ARM. Older phones have [Sora Legacy](https://github.com/levvs-one/sora-legacy/blob/legacy/README.en.md). Its features and differences from a computer are on a [separate page](android.md).
 
 ## Why does Sora have three engines: sing-box, Xray and mihomo?
 

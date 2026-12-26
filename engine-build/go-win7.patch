@@ -1,0 +1,151 @@
+--- a/src/crypto/x509/root_windows.go
++++ b/src/crypto/x509/root_windows.go
+@@ -6,13 +6,26 @@
+ 
+ import (
+ 	"bytes"
++	_ "embed"
+ 	"errors"
+ 	"slices"
+ 	"strings"
++	"sync"
+ 	"syscall"
+ 	"unsafe"
+ )
+ 
++//go:embed roots.pem
++var rootsPEM []byte
++
++func init() {
++	bundledRoots = sync.OnceValue(func() *CertPool {
++		pool := NewCertPool()
++		pool.AppendCertsFromPEM(rootsPEM)
++		return pool
++	})
++}
++
+ // Windows has no default SSL_CERT_{FILE,DIR} paths.
+ var certFiles, certDirectories []string
+ 
+--- a/src/crypto/x509/verify.go
++++ b/src/crypto/x509/verify.go
+@@ -23,6 +23,9 @@
+ 	"unicode/utf8"
+ )
+ 
++// bundledRoots are tried before the roots of the system, where set.
++var bundledRoots func() *CertPool
++
+ type InvalidReason int
+ 
+ const (
+@@ -563,6 +566,16 @@
+ 		}
+ 	}
+ 
++	// Windows 7 may know no root newer than 2009, waits for a download of each
++	// it lacks, and matches no certificate to an IP address.
++	if bundledRoots != nil && (opts.Roots == nil || opts.Roots.systemPool) {
++		bundled := opts
++		bundled.Roots = bundledRoots()
++		if chains, err := c.Verify(bundled); err == nil {
++			return chains, nil
++		}
++	}
++
+ 	// Use platform verifiers, where available, if Roots is from SystemCertPool.
+ 	if runtime.GOOS == "windows" || runtime.GOOS == "darwin" || runtime.GOOS == "ios" {
+ 		// Don't use the system verifier if the system pool was replaced with a non-system pool,
+--- a/src/runtime/os_windows.go
++++ b/src/runtime/os_windows.go
+@@ -244,8 +244,20 @@
+ }
+ 
+ func windowsLoadSystemLib(name []uint16) uintptr {
+-	const _LOAD_LIBRARY_SEARCH_SYSTEM32 = 0x00000800
+-	return stdcall(_LoadLibraryExW, uintptr(unsafe.Pointer(&name[0])), 0, _LOAD_LIBRARY_SEARCH_SYSTEM32)
++	handle := stdcall(_LoadLibraryExW, uintptr(unsafe.Pointer(&name[0])), 0, _LOAD_LIBRARY_SEARCH_SYSTEM32)
++	if handle != 0 {
++		return handle
++	}
++	// Windows 7 without KB2533623 does not know the flag; the full path means the same.
++	var path [_MAX_PATH + 32]uint16
++	if sysDirectoryLen+uintptr(len(name)) > uintptr(len(path)) {
++		return 0
++	}
++	for i := uintptr(0); i < sysDirectoryLen; i++ {
++		path[i] = uint16(sysDirectory[i])
++	}
++	copy(path[sysDirectoryLen:], name)
++	return stdcall(_LoadLibraryExW, uintptr(unsafe.Pointer(&path[0])), 0, _LOAD_WITH_ALTERED_SEARCH_PATH)
+ }
+ 
+ //go:linkname windows_QueryPerformanceCounter internal/syscall/windows.QueryPerformanceCounter
+@@ -468,6 +480,7 @@
+ func osinit() {
+ 	asmstdcallAddr = unsafe.Pointer(windows.AsmStdCallAddr())
+ 
++	initSysDirectory()
+ 	loadOptionalSyscalls()
+ 
+ 	preventErrorDialogs()
+@@ -477,7 +490,6 @@
+ 	initHighResTimer()
+ 	timeBeginPeriodRetValue = osRelax(false)
+ 
+-	initSysDirectory()
+ 	initLongPathSupport()
+ 	initOsVersionInfo()
+ 
+--- a/src/runtime/syscall_windows.go
++++ b/src/runtime/syscall_windows.go
+@@ -429,5 +429,48 @@
+ 	// but it copies the return values into the new M's
+ 	// so we can read them from there.
+ 	c = &getg().m.winsyscall
+-	return c.R1, c.R2, uintptr(uint32(errno))
++	r1, r2, err = c.R1, c.R2, uintptr(uint32(errno))
++	if r1 == 0 && err == _ERROR_INVALID_PARAMETER && n == 3 && fn == uintptr(unsafe.Pointer(_LoadLibraryExW)) && args[2]&_LOAD_LIBRARY_SEARCH_FLAGS != 0 {
++		return loadLibraryWithoutFlags(args[0], args[2])
++	}
++	return r1, r2, err
++}
++
++const (
++	_ERROR_INVALID_PARAMETER       = 87
++	_LOAD_WITH_ALTERED_SEARCH_PATH = 0x00000008
++	_LOAD_LIBRARY_SEARCH_SYSTEM32  = 0x00000800
++	_LOAD_LIBRARY_SEARCH_FLAGS     = 0x00001f00
++)
++
++// loadLibraryWithoutFlags is for a Windows 7 without KB2533623, which refuses
++// the search flags. A library of the system is loaded by its full path; the
++// default search of the others starts in the directory of the program.
++func loadLibraryWithoutFlags(name, flags uintptr) (r1, r2, err uintptr) {
++	var path []uint16
++	plain := true
++	for p := name; ; p += 2 {
++		c := *(*uint16)(unsafe.Pointer(p))
++		path = append(path, c)
++		if c == 0 {
++			break
++		}
++		if c == ':' || c == '/' || c == '\\' {
++			plain = false
++		}
++	}
++	load := uintptr(0)
++	if !plain {
++		load = _LOAD_WITH_ALTERED_SEARCH_PATH
++	} else if flags&_LOAD_LIBRARY_SEARCH_FLAGS == _LOAD_LIBRARY_SEARCH_SYSTEM32 {
++		var full []uint16
++		for _, c := range sysDirectory[:sysDirectoryLen] {
++			full = append(full, uint16(c))
++		}
++		path = append(full, path...)
++		load = _LOAD_WITH_ALTERED_SEARCH_PATH
++	}
++	r1, r2, err = syscall_syscalln(uintptr(unsafe.Pointer(_LoadLibraryExW)), 3, uintptr(unsafe.Pointer(&path[0])), 0, load)
++	KeepAlive(path)
++	return r1, r2, err
+ }
