@@ -9,6 +9,7 @@
 - [Маршруты, правила и DNS](routing.md)
 - [Обход блокировок без VPN](bypass.md)
 - [Протоколы](protocols.md)
+- [Sora на роутере OpenWrt](openwrt.md)
 - [Sora на Android](android.md)
 - [Несколько устройств и резервная копия](devices.md)
 - [Расширения](extensions-user.md)

@@ -2,6 +2,21 @@
 
 Start with the “Logs” section. It has the records of the service and all engines. For a detailed log set “What to record” to “Everything” and repeat the action. How to save the log to a file is described in [diagnostics](checks.md#log). Subscription links and keys are hidden; site domains are recorded by default, and you can turn this off in the log settings. Before you publish the file, check which addresses are in it.
 
+## The network does not work
+
+Open Settings, “Fix the network”. Sora walks the whole way from the computer to the server: the network card, the router, the internet, site addresses, the clock, the server itself. It shows where the way breaks off and repairs what a program can repair:
+
+- a network card and network services that are turned off;
+- an address the router did not give;
+- routes, DNS rules and proxies left behind by other VPNs;
+- a DNS server that was set by hand and does not answer;
+- old entries in the `hosts` file;
+- a wrong clock.
+
+Sora adds no settings of its own: it only removes what is broken or brings back what the system should have. After each repair it checks the network again. If that did not help, the previous setting returns by itself. What was repaired can be undone with “Put it back”.
+
+If the router, the provider or the server is at fault, Sora says which one. Linux asks for the administrator's password. On Android programs cannot change the network, so there Sora only finds the cause.
+
 ## “The Sora service is not responding”
 
 The app cannot connect to the service.

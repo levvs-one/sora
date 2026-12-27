@@ -1,0 +1,102 @@
+diff -u -r a/conev.h b/conev.h
+--- a/conev.h	2025-09-20 02:48:16.000000000 +0300
++++ b/conev.h	2026-12-25 09:41:38.588631631 +0300
+@@ -53,6 +53,7 @@
+ #define FLAG_S5 2
+ #define FLAG_CONN 4
+ #define FLAG_HTTP 8
++#define FLAG_LOGIN 16
+ 
+ struct buffer {
+     size_t size;
+diff -u -r a/proxy.c b/proxy.c
+--- a/proxy.c	2025-09-20 02:48:16.000000000 +0300
++++ b/proxy.c	2026-12-25 09:41:38.598905719 +0300
+@@ -150,10 +150,11 @@
+     if (n <= 2 || (uint8_t)buffer[1] != (n - 2)) {
+         return -1;
+     }
++    uint8_t want = getenv("SORA_PROXY_USER") ? S_AUTH_LOGIN : S_AUTH_NONE;
+     uint8_t c = S_AUTH_BAD;
+     for (long i = 2; i < n; i++)
+-        if (buffer[i] == S_AUTH_NONE) {
+-            c = S_AUTH_NONE;
++        if ((uint8_t)buffer[i] == want) {
++            c = want;
+             break;
+         }
+     uint8_t a[2] = { S_VER5, c };
+@@ -165,6 +166,27 @@
+ }
+ 
+ 
++// RFC 1929: version, name length, name, password length, password.
++static int login_socks5(int fd, const char *buffer, ssize_t n)
++{
++    const char *user = getenv("SORA_PROXY_USER");
++    const char *pass = getenv("SORA_PROXY_PASSWORD");
++    if (!user || !pass) {
++        return -1;
++    }
++    size_t ul = strlen(user), pl = strlen(pass);
++    int ok = (size_t)n == ul + pl + 3 && buffer[0] == 1
++        && (uint8_t)buffer[1] == ul && (uint8_t)buffer[2 + ul] == pl
++        && !memcmp(buffer + 2, user, ul) && !memcmp(buffer + 3 + ul, pass, pl);
++    uint8_t a[2] = { 1, !ok };
++    if (send(fd, (char *)a, sizeof(a), 0) < 0) {
++        uniperror("send");
++        return -1;
++    }
++    return ok ? 0 : -1;
++}
++
++
+ static int resp_s5_error(int fd, int e)
+ {
+     struct s5_rep s5r = { 
+@@ -603,6 +625,10 @@
+                     get_e() == EINPROGRESS)
+                 break;
+             uniperror("accept");
++            // A phone runs every app through here: one client that could not
++            // be taken must not end the connections of all the others.
++            if (get_e() == ECONNABORTED || get_e() == EMFILE || get_e() == ENFILE)
++                break;
+             pool->brk = 1;
+             return -1;
+         }
+@@ -830,12 +856,22 @@
+     }
+     int error = 0;
+     
++    if (val->flag == FLAG_LOGIN) {
++        if (login_socks5(val->fd, buff->data, n)) {
++            return -1;
++        }
++        val->flag = FLAG_S5;
++        return 0;
++    }
++    if (getenv("SORA_PROXY_USER") && *buff->data != S_VER5) {
++        return -1;
++    }
+     if (*buff->data == S_VER5) {
+         if (val->flag != FLAG_S5) {
+             if (auth_socks5(val->fd, buff->data, n)) {
+                 return -1;
+             }
+-            val->flag = FLAG_S5;
++            val->flag = getenv("SORA_PROXY_USER") ? FLAG_LOGIN : FLAG_S5;
+             return 0;
+         }
+         if (n < S_SIZE_MIN) {
+diff -u -r a/proxy.h b/proxy.h
+--- a/proxy.h	2025-09-20 02:48:16.000000000 +0300
++++ b/proxy.h	2026-12-25 09:41:38.588908697 +0300
+@@ -53,6 +53,7 @@
+ #pragma pack(pop)
+ 
+ #define S_AUTH_NONE 0x00
++#define S_AUTH_LOGIN 0x02
+ #define S_AUTH_BAD 0xff
+ 
+ #define S_ATP_I4 0x01

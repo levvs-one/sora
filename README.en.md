@@ -7,7 +7,7 @@
 
 # Sora
 
-A VPN client for Windows, Android and Linux.<br>Paste a subscription link and press the sign.
+A VPN client for Windows, Mac, Linux, Android and routers.<br>Paste a subscription link and press the sign.
 
 [**Download**](https://sora.it.com/en/download/) &nbsp;&nbsp; [Docs](https://sora.it.com/en/docs/) &nbsp;&nbsp; [Changelog](CHANGELOG.md) &nbsp;&nbsp; [Русский](README.md)
 
@@ -32,18 +32,26 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
 ```
 
+**A Mac with macOS 13 or newer,** Apple and Intel processors. Run this in Terminal:
+
+```sh
+curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
+```
+
 **Android 8 and newer.** Download the `arm64.apk` file from the [releases page](https://github.com/levvs-one/sora/releases/latest) and open it on the phone.
+
+**A router with OpenWrt.** Sora for the whole home network comes as a [package of its own](docs/en/openwrt.md).
 
 **Windows 7, 8, 8.1, Android 7 and 32-bit phones** have an app of their own, [Sora Legacy](https://legacy.sora.it.com/en/).
 
-The Windows installer has no certificate yet, so SmartScreen may warn about an unknown publisher. [Installation](docs/en/install.md) explains how to check the signature of the files.
+The Windows installer has no certificate yet, so SmartScreen may warn about an unknown publisher. The Mac app has no Apple signature yet either. [Installation](docs/en/install.md) explains how to check the signature of the files.
 
 ## What it does
 
 - **Servers.** Subscriptions, single links, QR codes and Xray JSON. Remaining traffic and the end date are in plain sight.
 - **Protocols.** VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, WireGuard and AmneziaWG, with REALITY and XHTTP.
 - **Modes.** All traffic through the VPN, the system proxy only, or getting past blocks without a server.
-- **Kill switch.** When the VPN drops, nothing goes around it. Strict mode on Windows and Linux holds even after you quit Sora and restart.
+- **Kill switch.** When the VPN drops, nothing goes around it. Strict mode on Windows, Mac and Linux holds even after you quit Sora and restart.
 - **Routes.** Sites, addresses and programs: through the VPN, directly or blocked.
 - **Checks.** Speed, DNS and IPv6 leaks, connections by program.
 - **Devices.** Subscriptions and settings move between your computers over the local network, without an account.

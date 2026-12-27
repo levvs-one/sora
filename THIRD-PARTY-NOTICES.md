@@ -14,7 +14,7 @@ Sora их не изменяет. Архивы ByeDPI отдельно прове
 | Xray-core | 26.11.9 | Linux, Windows, Android | MPL-2.0 | https://github.com/XTLS/Xray-core/tree/v26.11.9 |
 | mihomo | 1.19.34 | Linux, Windows, Windows 7 (правка [`engine-build/sing-tun-win7.patch`](engine-build/sing-tun-win7.patch), Go из [`engine-build/go-win7.sh`](engine-build/go-win7.sh)), Android: сборка из исходников с правкой версии клиента REALITY ([`engine-build/mihomo-reality.patch`](engine-build/mihomo-reality.patch), сборка [`engine-build/mihomo-source.sh`](engine-build/mihomo-source.sh)); на Android ещё с тегом cmfa | GPL-3.0 | https://github.com/MetaCubeX/mihomo/tree/v1.19.34 |
 | v2fly geoip (база стран `geoip.dat`) | 202611080027 | Linux, Windows, Android | CC-BY-SA-4.0 | https://github.com/v2fly/geoip/tree/202611080027 |
-| olcrtc | f3ad8fb7c0d0fa981423f83269526fa94077c23d | Linux amd64/arm64, Windows amd64 | WTFPL 2 | https://github.com/openlibrecommunity/olcrtc/tree/f3ad8fb7c0d0fa981423f83269526fa94077c23d |
+| olcrtc | f3ad8fb7c0d0fa981423f83269526fa94077c23d | отдельное дополнение: Linux, Windows, macOS, Android, OpenWrt; внутри только в Sora Legacy для Windows | WTFPL 2 | https://github.com/openlibrecommunity/olcrtc/tree/f3ad8fb7c0d0fa981423f83269526fa94077c23d |
 | ByeDPI | 0.17.3 | Linux amd64/arm64, Windows amd64, Android | MIT | https://github.com/hufrea/byedpi/tree/v0.17.3 |
 | zapret (tpws, nfqws) | 72.1 | Linux | MIT, © bol-van | https://github.com/bol-van/zapret |
 

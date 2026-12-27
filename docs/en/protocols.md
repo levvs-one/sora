@@ -49,6 +49,8 @@ This tests HTTP through real mieru TCP/UDP and Naive HTTPS/QUIC, rejection of wr
 
 ## olcrtc
 
+The olcrtc program is not part of Sora. The app offers to download it when you choose such a server, or you can install it beforehand in Extensions. Before installing, the service checks the signature of the Sora team. On Android it is a separate app signed with the same key as Sora, and on a [router](openwrt.md) everything happens by itself. Sora Legacy for Windows already has the program inside. There is no olcrtc on the iPhone: iOS forbids downloading programs.
+
 Sora supports client URIs v1 from the [upstream documentation](https://github.com/openlibrecommunity/olcrtc/blob/f3ad8fb7c0d0fa981423f83269526fa94077c23d/docs/uri.md). Paste a single link into the field for adding a subscription or import a QR code. HTTPS subscriptions accept plain and base64 text. The comment after `$` becomes the server name; `##name:` from the [subscription format v1](https://github.com/openlibrecommunity/olcrtc/blob/f3ad8fb7c0d0fa981423f83269526fa94077c23d/docs/sub.md) overrides it.
 
 Supported are Jitsi, Yandex Telemost and WB Stream, and the datachannel, vp8channel, seichannel and videochannel transports. The `<key=value&...>` parameters follow URI v1. Fields may be percent-encoded, and `+` is kept. The old `video-bitrate` and `video-hw` are ignored, as upstream does. Unknown parameters and invalid keys are rejected.
@@ -69,13 +71,13 @@ Errors are passed through the existing `core.engine.*` and `core.plan.*`. The pr
 
 ### Network protection
 
-The SFU and ICE choose addresses after entering the room. In strict mode Windows allows dynamic destinations only to the installed `olcrtc.exe` under the service account. On Linux nftables uses the existing boundary of the service's dedicated UID: for an olcrtc session outgoing traffic of this UID is allowed, including the core and its other processes. Traffic of other UIDs stays blocked. So the strict mode of olcrtc on Linux does not limit the service UID to fixed server addresses. The exception is removed when you move to another protocol. On Windows, for strict mode the binary from `SORA_OLCRTC_BIN` must be in the installed engines folder under the name `olcrtc.exe`.
+The SFU and ICE choose addresses after entering the room. In strict mode Windows allows dynamic destinations only to the `olcrtc.exe` installed by the service, under its account. On Linux nftables uses the existing boundary of the service's dedicated UID: for an olcrtc session outgoing traffic of this UID is allowed, including the core and its other processes. Traffic of other UIDs stays blocked. So the strict mode of olcrtc on Linux does not limit the service UID to fixed server addresses. The exception is removed when you move to another protocol. On Windows, for strict mode the binary from `SORA_OLCRTC_BIN` must be in the installed engines folder under the name `olcrtc.exe`.
 
 ### Build and compatibility
 
 The unmodified [upstream f3ad8fb7c0d0fa981423f83269526fa94077c23d](https://github.com/openlibrecommunity/olcrtc/tree/f3ad8fb7c0d0fa981423f83269526fa94077c23d) is used: OLC2, smux v2, OLVC v5 for video transports. Old encryption formats are not supported. Both ends must use compatible builds. The project is archived, has no releases and uses the WTFPL licence; its README announces end of life and moves development to snolc. Upstream promises no fixes.
 
-`packaging/engines/fetch.sh` checks the SHA-256 of the archive and builds Linux amd64/arm64 and Windows amd64 with Go 1.27.3, `-mod=readonly`, `-trimpath`, `CGO_ENABLED=0` and no VCS metadata. Dependencies are checked against the upstream `go.sum` and the standard Go sumdb, including a module from Codeberg. If a source is unavailable, the build fails. A JSON file with the revision and SHA-256 ships next to the binary so that it can be detected without running it: upstream has no version command. Windows 7 is not supported.
+`packaging/plugins/olcrtc.sh` checks the SHA-256 of the source archive and builds the plugin for Linux, Windows, macOS, Android and OpenWrt with Go 1.27.3, `-mod=readonly`, `-trimpath`, `CGO_ENABLED=0` and no VCS metadata. Dependencies are checked against the upstream `go.sum` and the standard Go sumdb, including a module from Codeberg. If a source is unavailable, the build fails. A JSON file with the revision and SHA-256 ships next to the binary so that it can be detected without running it: upstream has no version command. The Windows 7 build inside Sora Legacy is made by `packaging/engines/fetch.sh`.
 
 ### Repeating the local test
 

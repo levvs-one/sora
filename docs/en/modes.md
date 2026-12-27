@@ -50,7 +50,7 @@ Change the engine if a server does not connect or is unstable. If your choice do
 | TLS fragmentation | yes | yes | no |
 | Backup server in a group | no | no | yes |
 
-The table describes the engines installed with Sora on a computer. The details of mieru, NaiveProxy and olcrtc are in a [separate document](protocols.md).
+The table describes the engines installed with Sora on a computer. The program for olcrtc is downloaded separately once you choose such a server. The details of mieru, NaiveProxy and olcrtc are in a [separate document](protocols.md).
 
 If you choose sing-box by hand on a computer, Sora asks for consent: it needs a local control port protected by a password. Other programs on the computer can notice that the port is open.
 

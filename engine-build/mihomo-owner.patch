@@ -1,0 +1,55 @@
+--- a/listener/sing_tun/dns.go
++++ b/listener/sing_tun/dns.go
+@@ -5,6 +5,7 @@
+ 	"net"
+ 	"net/netip"
+ 	"sync"
++	"syscall"
+ 	"time"
+ 
+ 	"github.com/metacubex/mihomo/component/resolver"
+@@ -28,6 +29,10 @@
+ }
+ 
+ func (h *ListenerHandler) NewConnection(ctx context.Context, conn net.Conn, metadata M.Metadata) error {
++	if ownerDenied(syscall.IPPROTO_TCP, metadata) {
++		_ = conn.Close()
++		return errOwnerDenied
++	}
+ 	if h.ShouldHijackDns(metadata.Destination.AddrPort()) {
+ 		log.Debugln("[DNS] hijack tcp:%s", metadata.Destination.String())
+ 		return resolver.RelayDnsConn(ctx, conn, resolver.DefaultDnsReadTimeout)
+@@ -36,6 +41,10 @@
+ }
+ 
+ func (h *ListenerHandler) NewPacket(ctx context.Context, key netip.AddrPort, buffer *buf.Buffer, metadata M.Metadata, init func(natConn network.PacketConn) network.PacketWriter) {
++	if packetOwnerDenied(metadata) {
++		buffer.Release()
++		return
++	}
+ 	if h.ShouldHijackDns(metadata.Destination.AddrPort()) {
+ 		log.Debugln("[DNS] hijack udp:%s from %s", metadata.Destination.String(), metadata.Source.String())
+ 		writer := init(nil)
+@@ -51,6 +60,10 @@
+ }
+ 
+ func (h *ListenerHandler) NewPacketConnection(ctx context.Context, conn network.PacketConn, metadata M.Metadata) error {
++	if ownerDenied(syscall.IPPROTO_UDP, metadata) {
++		_ = conn.Close()
++		return errOwnerDenied
++	}
+ 	if h.ShouldHijackDns(metadata.Destination.AddrPort()) {
+ 		log.Debugln("[DNS] hijack udp:%s from %s", metadata.Destination.String(), metadata.Source.String())
+ 		defer func() { _ = conn.Close() }()
+--- a/listener/sing_tun/prepare.go
++++ b/listener/sing_tun/prepare.go
+@@ -18,6 +18,9 @@
+ func (h *ListenerHandler) PrepareConnection(network string, source M.Socksaddr, destination M.Socksaddr, routeContext tun.DirectRouteContext, timeout time.Duration) (tun.DirectRouteDestination, error) {
+ 	switch network {
+ 	case N.NetworkICMP: // our fork only send those type to PrepareConnection now
++		if appRules() { // Android names no owner for a ping
++			return nil, tun.ErrReset
++		}
+ 		if h.DisableICMPForwarding || h.skipPingForwardingByAddr(destination.Addr) { // skip if ICMP handling is disabled or other condition
+ 			log.Infoln("[ICMP] %s %s --> %s using fake ping echo", network, source, destination)
+ 			return nil, nil

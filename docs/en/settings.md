@@ -41,6 +41,10 @@ Roughly in the same order as in the app. “Reset settings” at the bottom of t
 | Save backup | [a file with a password](devices.md#backup) | |
 | Restore from backup | replaces the current data | |
 
+## Network repair
+
+“Fix the network” finds out why the internet does not work and repairs it. What exactly it repairs is in [the network section](troubleshooting.md#the-network-does-not-work).
+
 ## Advanced
 
 The finer settings are on a screen of their own: Settings, “Advanced”.

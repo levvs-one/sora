@@ -119,23 +119,6 @@ fetch_rule_sets() {
 	done
 }
 
-# The pinned source of the desktop packages, so both run the same revision.
-olcrtc_revision=$(sed -n 's/^ *olcrtc_revision=//p' "$root/packaging/engines/fetch.sh")
-olcrtc_digest=$(sed -n 's/^ *olcrtc_digest=//p' "$root/packaging/engines/fetch.sh")
-
-# anet, its way around Android hiding the interface list from apps, links into
-# the net package and needs the linker check off.
-build_olcrtc() {
-	local source="$work/olcrtc-source"
-	if [ ! -d "$source" ]; then
-		curl --fail --location --silent --show-error --retry 3 --proto '=https' --output "$work/olcrtc.tar.gz" 			"https://codeload.github.com/openlibrecommunity/olcrtc/tar.gz/$olcrtc_revision"
-		echo "$olcrtc_digest  $work/olcrtc.tar.gz" | sha256sum --check --quiet --strict
-		mkdir "$source"
-		tar --extract --gzip --file "$work/olcrtc.tar.gz" --directory "$source" --strip-components=1
-	fi
-	(cd "$source" && GOOS=android GOARCH=$1 CGO_ENABLED=1 CC="$2" go build -mod=readonly -trimpath -buildvcs=false 		-ldflags '-s -w -buildid= -checklinkname=0' -o "$3" ./cmd/olcrtc)
-}
-
 # Every app on a phone can reach a loopback port, so ByeDPI is built from its
 # source with a patch that asks each client for a login and survives running out
 # of descriptors.
@@ -189,8 +172,5 @@ for arch in "$@"; do
 	build_mihomo "$arch" "$clang/$target-clang" "$out/libmihomo.so"
 	build_singbox "$arch" "$clang/$target-clang" "$out/libsingbox.so"
 	build_byedpi "$clang/$target-clang" "$out/libbyedpi.so"
-	build_olcrtc "$arch" "$clang/$target-clang" "$out/libolcrtc.so"
-	printf '{"Revision":"%s","SHA256":"%s"}
-' "$olcrtc_revision" "$(sha256sum "$out/libolcrtc.so" | cut -d' ' -f1)" >"$geo/olcrtc-$abi.json"
 	echo "$abi: done"
 done

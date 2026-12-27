@@ -5,12 +5,13 @@
 # geoip.dat and geosite.dat in one directory. The geo databases come from the
 # Xray archive, which is pinned like the rest.
 #
-#   packaging/engines/fetch.sh amd64|arm64|windows-amd64|win7-amd64|win7-386 <destination>
+#   packaging/engines/fetch.sh amd64|arm64|darwin-arm64|darwin-amd64|windows-amd64|win7-amd64|win7-386 <destination>
 #
+# The darwin ones need a Mac: ByeDPI has no build for it and is compiled there.
 # SORA_GO_WIN7 names a directory that keeps the Go of win7-amd64 between runs.
 set -euo pipefail
 
-arch=${1:?architecture: amd64, arm64, windows-amd64, win7-amd64 or win7-386}
+arch=${1:?architecture: amd64, arm64, darwin-arm64, darwin-amd64, windows-amd64, win7-amd64 or win7-386}
 dest=${2:?destination directory}
 lock="$(dirname "$0")/engines.lock"
 here=$(cd "$(dirname "$0")" && pwd)
@@ -47,7 +48,7 @@ while read -r engine line_arch digest url; do
 	fi
 	case "$engine" in
 	sing-box)
-		tar --extract --gzip --file "$file" --directory "$work" --wildcards '*/sing-box'
+		tar --extract --gzip --file "$file" --directory "$work"
 		install -m 0755 "$work"/sing-box-*/sing-box "$dest/sing-box"
 		;;
 	xray)
@@ -111,6 +112,7 @@ mihomo_go=(env "GOTOOLCHAIN=$(awk '$1 == "mihomo" && $2 == "toolchain" { print $
 mihomo_output=$dest/mihomo
 case "$arch" in
 amd64 | arm64) mihomo_target=(GOOS=linux GOARCH=$arch) ;;
+darwin-*) mihomo_target=(GOOS=darwin "GOARCH=${arch#darwin-}") ;;
 windows-amd64) mihomo_target=(GOOS=windows GOARCH=amd64 GOAMD64=v1) ;;
 win7-amd64)
 	mihomo_target=(GOOS=windows GOARCH=amd64 GOAMD64=v1)
@@ -195,6 +197,20 @@ if [[ "$arch" == amd64 || "$arch" == arm64 ]]; then
  echo "byedpi $arch: verified v0.17.3"
 fi
 
+if [[ "$arch" == darwin-* ]]; then
+	machine=${arch#darwin-}
+	[[ $machine == arm64 ]] || machine=x86_64
+	read -r _ _ byedpi_digest byedpi_url < <(awk '$1 == "byedpi" && $2 == "source"' "$lock")
+	curl --fail --location --silent --show-error --retry 3 --proto '=https' --output "$work/byedpi.tar.gz" "$byedpi_url"
+	echo "$byedpi_digest  $work/byedpi.tar.gz" | sha256sum --check --quiet --strict
+	mkdir "$work/byedpi-source"
+	tar --extract --gzip --file "$work/byedpi.tar.gz" --directory "$work/byedpi-source" --strip-components=1
+	make -C "$work/byedpi-source" CC="xcrun --sdk macosx clang -arch $machine -mmacosx-version-min=12.0"
+	install -m 0755 "$work/byedpi-source/ciadpi" "$dest/byedpi"
+	install -m 0644 "$here/byedpi.LICENSE" "$dest/byedpi.LICENSE"
+	echo "byedpi $arch: source verified, built"
+fi
+
 # Windows uses a native, driver-free SOCKS reshaper; packet interception is
 # deliberately not part of this backend. Its upstream release is MIT licensed.
 if [[ "$arch" == win*-amd64 ]]; then
@@ -254,30 +270,13 @@ WINWS_SOURCES
  echo "winws $arch: verified v72.13, native libraries, licences and WinDivert and Cygwin sources"
 fi
 
-# The archived upstream has no binary releases. Keep its wire implementation
-# unchanged and verify the complete source archive before invoking the Go build.
-if [[ "$arch" != win7-386 ]]; then
- olcrtc_revision=f3ad8fb7c0d0fa981423f83269526fa94077c23d
- olcrtc_digest=3a9d5af88f5d74daefab96e8d642409946be79fc89f35587c1b74722ca2c3a4f
- source_file="$work/olcrtc.tar.gz"
- curl --fail --location --silent --show-error --retry 3 --proto '=https' --output "$source_file" "https://codeload.github.com/openlibrecommunity/olcrtc/tar.gz/$olcrtc_revision"
- echo "$olcrtc_digest  $source_file" | sha256sum --check --quiet --strict
- mkdir "$work/olcrtc-source"
- tar --extract --gzip --file "$source_file" --directory "$work/olcrtc-source" --strip-components=1
- target_os=linux
- target_arch=$arch
- target_name=olcrtc
- olcrtc_go=(env GOTOOLCHAIN=go1.27.3 go)
- [[ "$arch" != win7-amd64 ]] || olcrtc_go=("${go_win7[@]}")
- if [[ "$arch" == win*-amd64 ]]; then
-  target_os=windows
-  target_arch=amd64
-  target_name=olcrtc.exe
- fi
- (cd "$work/olcrtc-source" && CGO_ENABLED=0 GOOS=$target_os GOARCH=$target_arch "${olcrtc_go[@]}" build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$dest/$target_name" ./cmd/olcrtc)
- binary_digest=$(sha256sum "$dest/$target_name")
- binary_digest=${binary_digest%% *}
- printf '{"Revision":"%s","SHA256":"%s"}\n' "$olcrtc_revision" "$binary_digest" >"$dest/$target_name.json"
+# olcrtc is a plugin the app downloads (packaging/plugins/olcrtc.sh). Sora Legacy
+# carries it instead: Windows 7 needs a build of its own Go.
+if [[ "$arch" == win7-amd64 ]]; then
+ "$here/../plugins/olcrtc.sh" source "$work/olcrtc-source"
+ (cd "$work/olcrtc-source" && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 "${go_win7[@]}" build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$dest/olcrtc.exe" ./cmd/olcrtc)
+ olcrtc_revision=$("$here/../plugins/olcrtc.sh" revision)
+ printf '{"Revision":"%s","SHA256":"%s"}\n' "$olcrtc_revision" "$(sha256sum "$dest/olcrtc.exe" | cut -d' ' -f1)" >"$dest/olcrtc.exe.json"
  install -m 0644 "$work/olcrtc-source/LICENSE" "$dest/olcrtc.LICENSE"
  echo "olcrtc $arch: source verified, built $olcrtc_revision"
 fi

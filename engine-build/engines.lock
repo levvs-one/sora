@@ -7,8 +7,18 @@
 # build (see core/README.md).
 sing-box  amd64  dfdc958f96c7dba32a43dc3e32dc5a093334c4802e3a4fefa09e4c9fde4f2d53  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-amd64.tar.gz
 sing-box  arm64  f9343bb181f1a66e1678595329bd98a4de2c50a6968d7b7cb04b10031d776c3e  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-arm64.tar.gz
+# Routers with OpenWrt, beside the two above.
+sing-box  arm     68dd05c18222e2719d619c3996f34f1691deed40b0277efbfe099b1b29e24abe  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-armv7.tar.gz
+sing-box  mipsle  41ca07223dbc15b763a1c08518f7adcb8d7b2b3d7c25ee7e64c38e6318abbc23  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-mipsle-softfloat.tar.gz
+# The packager of OpenWrt 25.12. Alpine keeps only its latest build at this address.
+apk       host    3c82b5702b799eae126d4d4f5a794fa46e17d98d35512ef19f104593102994ca  https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.15-r0.apk
 xray      amd64  b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip
 xray      arm64  64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm64-v8a.zip
+# macOS.
+sing-box  darwin-arm64  a4d6f4827015acb3a4e7bb3408066b895bdccc47000d0603e3ea8d19da5768a5  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-darwin-arm64.tar.gz
+sing-box  darwin-amd64  83d1f9ccb10016d7497083391283c66ca558e226111382440dd6f7e2e0c3dfae  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-darwin-amd64.tar.gz
+xray      darwin-arm64  233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-arm64-v8a.zip
+xray      darwin-amd64  488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-64.zip
 # Windows 10 and 11.
 sing-box  windows-amd64  3645e69677f69a69358860bb971dacece75758258f53ad8bdff659e0413f92d7  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-windows-amd64.zip
 xray      windows-amd64  1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-64.zip

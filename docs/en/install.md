@@ -16,7 +16,7 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 
 The script checks the manifest with whatever tool is available, then downloads the installer and checks its hash and size. Any error stops the installation before the UAC prompt. If everything is fine, Windows asks for administrator rights to install the service.
 
-For a manual installation, first authenticate the installer through an independent trusted channel, or with a previously authenticated verifier and the signed manifest, as described in the [signature contract](../security/release-signatures.md#initial-installation). Downloading the installer and its hash from the [releases](https://github.com/levvs-one/sora/releases) page alone does not prove who made it. The installer speaks Russian on a Russian Windows and English otherwise. It asks for the folder, desktop and Start menu shortcuts, starting with Windows (only on the first installation, later it is an app setting) and `happ://` links. The last option appears only if nothing opens Happ links yet, so Sora never touches an installed Happ.
+For a manual installation, first authenticate the installer through an independent trusted channel, or with a previously authenticated verifier and the signed manifest, as described in the [signature contract](../security/release-signatures.md#initial-installation). Downloading the installer and its hash from the [releases](https://github.com/levvs-one/sora/releases) page alone does not prove who made it. The installer speaks Russian on a Russian Windows and English otherwise. On one page it asks for the folder, desktop and Start menu shortcuts, starting with Windows (only on the first installation, later it is an app setting) and `happ://` links. The last option appears only if nothing opens Happ links yet, so Sora never touches an installed Happ. An update asks nothing and starts at once; the question appears only when the version is older than the installed one.
 
 For administrators:
 
@@ -113,6 +113,40 @@ sudo usermod -aG sora $USER
 To update, repeat the installation command or install the new packages. To remove: `curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh -s -- --uninstall`, or `sudo apt remove sora sora-core`, `sudo dnf remove sora sora-core`, `sudo pacman -R sora sora-core`. Settings in your home folder stay.
 
 The tray icon appears on panels that support StatusNotifierItem: KDE, GNOME with the AppIndicator extension, Waybar with the `tray` module, XFCE and others. Without a tray, closing the window closes only the interface, and the connection keeps running in the service.
+
+## Mac
+
+You need macOS 13 or newer, on an Apple or an Intel processor. Open Terminal and run:
+
+```sh
+curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
+```
+
+The script picks the package for your processor, checks its hash, and its signature when minisign is available, and asks for the password of the Mac: Sora installs a service that carries all traffic. The app opens by itself afterwards.
+
+You can also download `Sora-*-macos-arm64.pkg` (Apple processor) or `Sora-*-macos-amd64.pkg` (Intel) from the [releases page](https://github.com/levvs-one/sora/releases/latest). The package has no Apple signature yet, so macOS stops a double click. Open System Settings, Privacy & Security and press Open Anyway next to the name of the package. The command above needs no such step.
+
+What is installed:
+
+| Where | What |
+| --- | --- |
+| `/Applications/Sora.app` | the app |
+| `/Library/Application Support/Sora/core` | the service and the sing-box, Xray, mihomo and ByeDPI engines |
+| `/Library/Application Support/Sora/data` | service data: subscriptions and keys, encrypted |
+| `/Library/LaunchDaemons/io.github.levvs-one.sora.core.plist` | the service, starts with the Mac |
+| `/Library/Logs/Sora` | the log of the service |
+
+A closed window leaves Sora in the menu bar. Updates come in the app itself: it checks the signature of the package and opens the installer of macOS.
+
+To remove Sora:
+
+```sh
+curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh -s -- --uninstall
+```
+
+Subscriptions and settings stay. To delete them too, run `sudo "/Library/Application Support/Sora/uninstall.sh" --data`.
+
+A Mac does not yet have the network repair and packet capture. The Zapret mode works through ByeDPI, as on a phone.
 
 ## Android
 

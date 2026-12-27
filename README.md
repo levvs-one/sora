@@ -7,7 +7,7 @@
 
 # Sora
 
-VPN-клиент для Windows, Android и Linux.<br>Вставьте ссылку подписки и нажмите на знак.
+VPN-клиент для Windows, Mac, Linux, Android и роутеров.<br>Вставьте ссылку подписки и нажмите на знак.
 
 [**Скачать**](https://sora.it.com/download/) &nbsp;&nbsp; [Документация](https://sora.it.com/docs/) &nbsp;&nbsp; [Что нового](CHANGELOG.md) &nbsp;&nbsp; [English](README.en.md)
 
@@ -32,18 +32,26 @@ irm https://github.com/levvs-one/sora/releases/latest/download/install.ps1 | iex
 curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
 ```
 
+**Mac с macOS 13 и новее,** процессоры Apple и Intel. Выполните в Терминале:
+
+```sh
+curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh | sh
+```
+
 **Android 8 и новее.** Скачайте файл `arm64.apk` со [страницы релизов](https://github.com/levvs-one/sora/releases/latest) и откройте его на телефоне.
+
+**Роутер с OpenWrt.** Sora для всей домашней сети ставится [отдельным пакетом](docs/openwrt.md).
 
 **Windows 7, 8, 8.1, Android 7 и 32-битные телефоны.** Для них есть отдельное приложение [Sora Legacy](https://legacy.sora.it.com/).
 
-Установщик Windows пока без сертификата, поэтому SmartScreen может предупредить о неизвестном издателе. Как проверить подпись файлов, написано в [установке](docs/install.md).
+Установщик Windows пока без сертификата, поэтому SmartScreen может предупредить о неизвестном издателе. Подписи Apple у приложения для Mac тоже пока нет. Как проверить подпись файлов, написано в [установке](docs/install.md).
 
 ## Что умеет
 
 - **Серверы.** Подписки, отдельные ссылки, QR-коды и JSON Xray. Остаток трафика и срок видны сразу.
 - **Протоколы.** VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, WireGuard и AmneziaWG, с REALITY и XHTTP.
 - **Режимы.** Весь трафик через VPN, только системный прокси или обход блокировок без сервера.
-- **Kill switch.** Если VPN оборвался, интернет не идёт мимо него. Строгий режим на Windows и Linux держит защиту даже после выхода из Sora и перезагрузки.
+- **Kill switch.** Если VPN оборвался, интернет не идёт мимо него. Строгий режим на Windows, Mac и Linux держит защиту даже после выхода из Sora и перезагрузки.
 - **Маршруты.** Сайты, адреса и программы: через VPN, напрямую или под запретом.
 - **Проверки.** Скорость, утечки DNS и IPv6, соединения по программам.
 - **Устройства.** Подписки и настройки переходят между вашими компьютерами по локальной сети, без аккаунта.
