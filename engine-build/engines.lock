@@ -5,32 +5,37 @@
 # also matches the .dgst file of the release. Changing a version means changing
 # the URL and the digest together, and the tests of core/engine against the new
 # build (see core/README.md).
-sing-box  amd64  dfdc958f96c7dba32a43dc3e32dc5a093334c4802e3a4fefa09e4c9fde4f2d53  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-amd64.tar.gz
-sing-box  arm64  f9343bb181f1a66e1678595329bd98a4de2c50a6968d7b7cb04b10031d776c3e  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-arm64.tar.gz
-# Routers with OpenWrt, beside the two above.
-sing-box  arm     68dd05c18222e2719d619c3996f34f1691deed40b0277efbfe099b1b29e24abe  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-armv7.tar.gz
-sing-box  mipsle  41ca07223dbc15b763a1c08518f7adcb8d7b2b3d7c25ee7e64c38e6318abbc23  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-linux-mipsle-softfloat.tar.gz
+sing-box  amd64  9b5d7978826b6e8b869cf04d414e3c5c8f9e10da21645f7e01fdd50e8ab8bf1e  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-linux-amd64.tar.gz
+sing-box  arm64  efc10e86f6e7a4006d054bb58f1ff85aa45771daa1dcd91173db9a58b08fc380  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-linux-arm64.tar.gz
+# Routers, beside the two above.
+sing-box  arm     445d56eac6625e672067e9eae3b4ba291fe2b4b6bb5e3bf387979ec21b63c4d1  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-linux-armv7.tar.gz
+sing-box  mipsle  ef407daa78bbf5d33d463295330d186e1cec69a0ecdc38719426ac1bfecd87ca  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-linux-mipsle-softfloat.tar.gz
+sing-box  mips    c1694e7f9cbaa6d72426b67c7514e4df29888a3cbfcb1b40b20fce6f5b05d20e  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-linux-mips-softfloat.tar.gz
+# The system inside the container for RouterOS.
+alpine    amd64   b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53  https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz
+alpine    arm64   ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964  https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz
+alpine    arm     8613f913a130001b88e2477f6c032da5c170eb7854aff9a5f3e25c6225235469  https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/armv7/alpine-minirootfs-3.25.1-armv7.tar.gz
 # The packager of OpenWrt 25.12. Alpine keeps only its latest build at this address.
 apk       host    3c82b5702b799eae126d4d4f5a794fa46e17d98d35512ef19f104593102994ca  https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.15-r0.apk
-xray      amd64  b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip
-xray      arm64  64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm64-v8a.zip
+xray      amd64  70d9c5eaee8950b117c1a00ee118ae1e65d3bfd4217c7447a4b37b0cb9d7d34e  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-64.zip
+xray      arm64  8285bb6947cd549abdee391ec022860bdf1230a410b4fc57bd2ecbedbe9c4bd6  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm64-v8a.zip
 # macOS.
-sing-box  darwin-arm64  a4d6f4827015acb3a4e7bb3408066b895bdccc47000d0603e3ea8d19da5768a5  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-darwin-arm64.tar.gz
-sing-box  darwin-amd64  83d1f9ccb10016d7497083391283c66ca558e226111382440dd6f7e2e0c3dfae  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-darwin-amd64.tar.gz
-xray      darwin-arm64  233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-arm64-v8a.zip
-xray      darwin-amd64  488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-64.zip
+sing-box  darwin-arm64  ce3a1fef16def83071baf8fc9eb70345131ba53eed87d76ff712de300c65b7f6  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-darwin-arm64.tar.gz
+sing-box  darwin-amd64  afbeb95ad970af3400564f152b6386ec70889ac205f3a4125f5eed83a6755345  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-darwin-amd64.tar.gz
+xray      darwin-arm64  c3557df4142391c5d10e9f05ef35bd7ed5ea0bb6e6d847eeb03ec350db2f130d  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-arm64-v8a.zip
+xray      darwin-amd64  feb840618e02b5df981a920f19b00222c5ff939dfde8e56ac2f7b2cf5a91e6da  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-64.zip
 # Windows 10 and 11.
-sing-box  windows-amd64  3645e69677f69a69358860bb971dacece75758258f53ad8bdff659e0413f92d7  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-windows-amd64.zip
-xray      windows-amd64  1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-64.zip
+sing-box  windows-amd64  b2c9f2a65b4b9f6f4c93d627b6eb772d1a975ef7c13076ae827ce72d12eb2e27  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-windows-amd64.zip
+xray      windows-amd64  911102b2e68f91e38c44a54081657c25c586a1f4119a809b68e24c2e382a369d  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip
 # Windows 7 SP1, 32-bit: the builds each project makes for it: sing-box's
 # legacy-windows-7 and Xray's win7.
-sing-box  win7-386  bb4da45c382f10dc94e328eea7580353114fb3c1b078d0b1cbf5c8ae1b61d30f  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.4-lx.35/sing-box-1.14.4-lx.35-windows-386-legacy-windows-7.zip
-xray      win7-386       48a8b160a0f45d21bd56aa81d74c2420758fa72abac75b4b6faf45767c5ef48f  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-32.zip
+sing-box  win7-386  58ed096128dd0e77373f1837e0c055a9e056b2114a4b8c0977a12c04cfd11e19  https://github.com/Leadaxe/sing-box-lx/releases/download/v1.14.12-lx.65/sing-box-1.14.12-lx.65-windows-386-legacy-windows-7.zip
+xray      win7-386       5c17b33cebec665acf2615c3a4084b2899a67b2e0aa25156ab746c5f709f47f7  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-32.zip
 # Windows 7 SP1 to 8.1, 64-bit. The engines are built from their pinned sources
 # with the patched Go below, which keeps the current Go running on Windows older
 # than 10, and go-win7.patch. Xray's own build, which lacks that patch and needs
 # KB2533623, gives only its geo databases.
-xray      win7-amd64     df87ef380c58d3e2286b4e49834f4b6a4819a8155ebf9124b4610b0d8148af7e  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-64.zip
+xray      win7-amd64     9a27beb0bed3513a8384b2cf9377a9260d957a64e4c9ea2212bef07839db2cc8  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-64.zip
 go-win7   host-linux-amd64    066b2d4a478279c9fb7b8f4bb6ad006d948b24e3207b0483bc7f14df7827c66e  https://github.com/XTLS/go-win7/releases/download/patched-1.27.5/go-for-win7-linux-amd64.zip
 go-win7   host-windows-amd64  7333ce86054fd25c74526968ffa8753b3a9a21656baf20afdeb59f95cf971bcc  https://github.com/XTLS/go-win7/releases/download/patched-1.27.5/go-for-win7-windows-amd64.zip
 # The roots of Mozilla its programs trust first: those systems know old ones only.
@@ -44,25 +49,31 @@ yy-thunks  windows7  4dc68ec8784e0afed7284e4393aec672873608161c3a5ae52faf618875d
 # Android. Each archive is the upstream android build of the same version. The
 # sing-box line pins a commit of its repository, whose tree fixes the submodules
 # too: sing-box needs its platform file to run under a VpnService.
-xray      android-arm64  edcefc25b9b3195b11e18624c8269a969d6aabc39c6298a9a5ab29de15d46f3b  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-android-arm64-v8a.zip
-xray      android-amd64  48c266cdb9660dade968814e2f91d84e6aff534b7c3762ca3e385fb8aa475bd8  https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-android-amd64.zip
-xray      source  d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d  https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz
+xray      android-arm64  ba5dd0993cb79f43f061cdc786d1b01bd7476782696d787b4e43388daf129373  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-arm64-v8a.zip
+xray      android-amd64  f64de50be70dbb916ffc1f780e1e69f633026be41939856c6e06039c8bc1d9c3  https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-amd64.zip
+xray      source  afc60fed6a42fe60e9206ebf29a3137a84367ab7df68c9e99dee5acbd8e9152f  https://github.com/XTLS/Xray-core/archive/refs/tags/v26.12.22.tar.gz
+# Xray 26.12 moved the packages the iPhone app links, and its tunnel has to fit
+# in 50 MB, so the app stays on the release it was measured with.
+xray-ios  source  d5a47bed1b85e1cdfe3cb2f88a02e2db7144f0f8bee541d20b84fafa8fdf6c8d  https://github.com/XTLS/Xray-core/archive/refs/tags/v26.11.9.tar.gz
 byedpi    source  0a9cb8585554c68c3e2be88c33c9bf6f99f8e8c7f54b362285adab99e262566c  https://codeload.github.com/hufrea/byedpi/tar.gz/refs/tags/v0.17.3
-sing-box  android-source  f1bac271853eaf13398ce1030c948aebc3aed2e1  https://github.com/Leadaxe/sing-box-lx#1.14.4-lx.35
+sing-box  android-source  687f8e9bd88ef5414eea13425ece58f7b55fc4dd  https://github.com/Leadaxe/sing-box-lx#1.14.12-lx.65
 # mihomo, every platform: the tagged source with mihomo-reality.patch, built by
 # mihomo-source.sh, fetch.sh and packaging/android/natives.sh. Windows amd64 is
 # built for GOAMD64=v1 like upstream's "compatible" build, so it needs no AVX.
 # Windows 7 takes Go 1.20, the last Go that runs there; the archive is the one
 # go.dev publishes for the machine that builds. The other builds take the Go
-# of upstream's v1.19.34 binaries as a GOTOOLCHAIN, which the go command
+# of upstream's v1.19.36 binaries as a GOTOOLCHAIN, which the go command
 # downloads and verifies itself.
-mihomo    toolchain  go1.26.11
-mihomo    source  e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028  https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.34.tar.gz
+mihomo    toolchain  go1.26.12
+mihomo    source  5aa7833cb1aa17b39131f6423da2c87180d7a7e18a556634b3339b809b00122a  https://github.com/MetaCubeX/mihomo/archive/refs/tags/v1.19.36.tar.gz
 go1.20    host-linux-amd64    ff445e48af27f93f66bd949ae060d97991c83e11289009d311f25426258f9c44  https://go.dev/dl/go1.20.14.linux-amd64.tar.gz
 go1.20    host-windows-amd64  0e0d0190406ead891d94ecf00f961bb5cfa15ddd47499d2649f12eee80aee110  https://go.dev/dl/go1.20.14.windows-amd64.zip
 # Rule sets shipped with every package, pinned by commit of the rule-set branch.
 rule-set  geosite  c04f75d2272d2f32426dbc79a76641349291c9e0  https://raw.githubusercontent.com/SagerNet/sing-geosite
 rule-set  geoip    eb32cd6ed4a16fcb3bf9a36ccebf28e45716ae84  https://raw.githubusercontent.com/SagerNet/sing-geoip
+# What Re:filter (MIT) knows to be blocked in Russia, for routers. A router asks
+# for a newer list itself.
+rule-set  ru-blocked  15ee8fcae533b5311b64cd250876d9f6d5037f2a96225020ca9dae58376886ab  https://github.com/1andrevich/Re-filter-lists/releases/download/25112026/ruleset-domain-refilter_domains.srs
 # The country database every platform installs over the one in the Xray
 # archive: since 26.x that copy lacks countries the rule profiles name (BY,
 # KZ, TM, TR, UA, UZ). This is v2fly's full build.

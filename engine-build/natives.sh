@@ -59,7 +59,7 @@ build_singbox() { # arch clang output
 		git -C "$source" fetch --quiet --depth 1 "${url%#*}" "$commit"
 		git -C "$source" -c advice.detachedHead=false checkout --quiet FETCH_HEAD
 		git -C "$source" submodule update --quiet --init --depth 1 \
-			submodules/wireguard-go submodules/sing-tun submodules/gvisor submodules/utls
+			submodules/wireguard-go submodules/sing-tun submodules/gvisor submodules/utls submodules/sing-quic
 		cp "$root/packaging/android/sing-box-platform.go" "$source/cmd/sing-box/platform_sora.go"
 		cp "$root/packaging/android/sing-box-control.go" "$source/experimental/clashapi/control_sora.go"
 		# Wrap whatever network sing-box picks for its API, so the patch fits
@@ -102,13 +102,13 @@ build_xray() { # arch clang output
 	)
 }
 
-# The rule sets of core/routing/presets.go, so sing-box connects without GitHub.
+# The rule sets of core/routing/presets.go and of the services, so sing-box connects without GitHub.
 fetch_rule_sets() {
 	local rules commit url name
 	rules="$root/app/android/app/src/main/assets/rules"
 	mkdir -p "$rules"
 	read -r _ _ commit url < <(awk '$1 == "rule-set" && $2 == "geosite"' "$lock")
-	for name in category-ads-all category-gov-ru category-bank-ru category-ru tld-ru yandex vk mailru category-ir category-tm cn; do
+	for name in category-ads-all category-gov-ru category-bank-ru category-ru tld-ru category-ir category-tm cn $(bash "$root/packaging/services.sh"); do
 		curl --fail --location --silent --show-error --retry 3 --proto '=https' \
 			--output "$rules/geosite-$name.srs" "$url/$commit/geosite-$name.srs"
 	done

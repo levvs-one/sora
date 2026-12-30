@@ -47,6 +47,12 @@ SORA_ENGINES_DIR=/path/to/packaged/engines SORA_COMMUNITY_SERVERS_DIR=/tmp/sora-
 
 This tests HTTP through real mieru TCP/UDP and Naive HTTPS/QUIC, rejection of wrong passwords and the absence of secrets in logs. The TLS certificate of the test Caddy is created for the test and explicitly trusted by Cronet; certificate checks are not turned off. It tests the proxy path, not packet capture through TUN. Real Windows and Linux arm64 were not run here.
 
+## Other engine builds
+
+The extensions section offers other builds of sing-box, Xray and mihomo. Sora checks the signature of the file, starts the program once and puts it in place of the built-in one. The next connection uses it.
+
+If a build stops running, Sora connects with the built-in engine. Remove the build to go back to the built-in one. On Android there are builds of Xray, each installed as an app of its own.
+
 ## olcrtc
 
 The olcrtc program is not part of Sora. The app offers to download it when you choose such a server, or you can install it beforehand in Extensions. Before installing, the service checks the signature of the Sora team. On Android it is a separate app signed with the same key as Sora, and on a [router](openwrt.md) everything happens by itself. Sora Legacy for Windows already has the program inside. There is no olcrtc on the iPhone: iOS forbids downloading programs.

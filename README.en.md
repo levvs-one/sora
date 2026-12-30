@@ -40,7 +40,7 @@ curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh
 
 **Android 8 and newer.** Download the `arm64.apk` file from the [releases page](https://github.com/levvs-one/sora/releases/latest) and open it on the phone.
 
-**A router with OpenWrt.** Sora for the whole home network comes as a [package of its own](docs/en/openwrt.md).
+**A router with OpenWrt, Keenetic, ASUS or MikroTik.** Sora for the whole home network [installs separately](docs/en/routers.md).
 
 **Windows 7, 8, 8.1, Android 7 and 32-bit phones** have an app of their own, [Sora Legacy](https://legacy.sora.it.com/en/).
 

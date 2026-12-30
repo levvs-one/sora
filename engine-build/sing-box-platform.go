@@ -106,6 +106,8 @@ func (*platform) NetworkInterfaces() ([]adapter.NetworkInterface, error) {
 
 func (*platform) UnderNetworkExtension() bool { return false }
 
+func (*platform) UnderAppStore() bool { return false }
+
 func (*platform) NetworkExtensionIncludeAllNetworks() bool { return false }
 
 func (*platform) ClearDNSCache() {}

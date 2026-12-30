@@ -4,7 +4,9 @@ Routes decide what goes through the VPN and what goes directly. Sora checks them
 
 ## Ready routes
 
-Settings, “Routes”. The default is “Everything through VPN”. With any route the local network goes directly.
+Settings, “Routes”. Choose the main thing at the top: “Everything through VPN”, “A country direct” or “Only the chosen through VPN”. The default is “Everything through VPN”. With any route the local network goes directly.
+
+“Only the chosen through VPN” sends what you marked through the VPN and the rest directly. The country lists are behind the “A country direct” row:
 
 | Route | What goes directly |
 | --- | --- |
@@ -19,7 +21,7 @@ Directly means that the site sees your real address and your internet provider s
 
 ## Custom rules
 
-The “Rules” section, plus.
+The same screen has three lists: “Through VPN”, “Direct” and “Blocked”. Press the plus of the one you need and mark services such as Telegram, YouTube or Steam, installed programs, or enter your own:
 
 | What to enter | Example | What matches |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ The “Rules” section, plus.
 | IP or network | `203.0.113.5`, `10.0.0.0/8` | the address or the whole network |
 | Program | `Telegram.exe`, `telegram-desktop` | all traffic of the program |
 
-The action is “Direct”, “Through VPN” or “Block”. “Choose a program” shows installed and running ones. You can also create a rule from a connection in the “Connections” section.
+Press a row to move it to another list, delete it or send it through another server. You can also create a rule from a connection in the “Connections” section.
 
 Rules apply after a short pause, and the VPN reconnects by itself.
 

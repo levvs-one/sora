@@ -51,7 +51,7 @@ Hold the server row, or right-click it on a computer.
 | --- | --- |
 | Error reason | why the test failed. Visible only after an error |
 | Server details | the protocol, address and latency |
-| Server config | the settings Sora connects with |
+| Server config | the settings Sora connects with. You can edit and save them right there |
 | Edit | a form with fields or the config text |
 | Copy link | a link to this server |
 | Share via QR | the same link as a picture |
@@ -61,7 +61,7 @@ Hold the server row, or right-click it on a computer.
 
 An edited subscription server goes to “My servers” and the original is hidden, so a subscription update does not erase your change. Bring a hidden server back in the subscription settings.
 
-A full Xray profile from a JSON subscription can be viewed and hidden but not edited: it works as a whole, with the provider's routes. Xray profiles, mieru, NaiveProxy and HTTP proxies have no link, because their settings do not fit into one.
+A full config from a subscription opens for editing too, it works as a whole, with the provider's servers and routes. Xray profiles, mieru, NaiveProxy and HTTP proxies have no link, because their settings do not fit into one.
 
 ## Subscription settings
 
@@ -69,6 +69,7 @@ Open Settings, “Subscriptions”, or the menu next to the subscription name.
 
 - **Name.**
 - **Update automatically** and **How often.** You can leave the interval your provider asks for. Subscriptions update with the window closed too.
+- **Full provider config.** Appears if the provider offers both plain links and ready configs with its own routes. Sora takes the configs by itself, even if the link was made for another client. Turn it off to keep plain servers and your own routes.
 - **User-Agent.** Some panels give different formats to different clients. If there are no servers, try `Happ/2.0` or `v2rayN/7.0`.
 - **Device identifier.** Sora sends the provider a HWID so that the device limit works. What exactly is sent is described [for providers](providers.md#device-identifier-hwid).
 - **My edits.** Renamed and hidden servers. They are stored on your device and survive a subscription update.

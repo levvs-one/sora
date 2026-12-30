@@ -10,9 +10,9 @@ Sora их не изменяет. Архивы ByeDPI отдельно прове
 
 | Компонент | Версия | Где | Лицензия | Исходный код |
 | --- | --- | --- | --- | --- |
-| sing-box-lx (на базе sing-box 1.14.4) | 1.14.4-lx.35 | Linux, Windows, Android (сборка из исходников, с файлами `packaging/android/sing-box-platform.go`, `sing-box-control.go` и правкой адреса API, см. `packaging/android/natives.sh`) | GPL-3.0-or-later с условием автора о названии | https://github.com/Leadaxe/sing-box-lx/tree/v1.14.4-lx.35 |
-| Xray-core | 26.11.9 | Linux, Windows, Android | MPL-2.0 | https://github.com/XTLS/Xray-core/tree/v26.11.9 |
-| mihomo | 1.19.34 | Linux, Windows, Windows 7 (правка [`engine-build/sing-tun-win7.patch`](engine-build/sing-tun-win7.patch), Go из [`engine-build/go-win7.sh`](engine-build/go-win7.sh)), Android: сборка из исходников с правкой версии клиента REALITY ([`engine-build/mihomo-reality.patch`](engine-build/mihomo-reality.patch), сборка [`engine-build/mihomo-source.sh`](engine-build/mihomo-source.sh)); на Android ещё с тегом cmfa | GPL-3.0 | https://github.com/MetaCubeX/mihomo/tree/v1.19.34 |
+| sing-box-lx (на базе sing-box 1.14.12) | 1.14.12-lx.65 | Linux, Windows, Android (сборка из исходников, с файлами [`engine-build/sing-box-platform.go`](engine-build/sing-box-platform.go), `sing-box-control.go` и правкой адреса API, см. [`engine-build/natives.sh`](engine-build/natives.sh)) | GPL-3.0-or-later с условием автора о названии | https://github.com/Leadaxe/sing-box-lx/tree/v1.14.12-lx.65 |
+| Xray-core | 26.12.22, iPhone 26.11.9 | Linux, Windows, macOS, Android, iPhone | MPL-2.0 | https://github.com/XTLS/Xray-core/tree/v26.12.22 |
+| mihomo | 1.19.36-sora.1 | Linux, Windows (сборка compatible), Windows 7 (Go 1.20), Android (тег cmfa). Собирается из исходников с правкой версии клиента REALITY [`engine-build/mihomo-reality.patch`](engine-build/mihomo-reality.patch), см. [`engine-build/mihomo-source.sh`](engine-build/mihomo-source.sh) | GPL-3.0 | https://github.com/MetaCubeX/mihomo/tree/v1.19.36 |
 | v2fly geoip (база стран `geoip.dat`) | 202611080027 | Linux, Windows, Android | CC-BY-SA-4.0 | https://github.com/v2fly/geoip/tree/202611080027 |
 | olcrtc | f3ad8fb7c0d0fa981423f83269526fa94077c23d | отдельное дополнение: Linux, Windows, macOS, Android, OpenWrt; внутри только в Sora Legacy для Windows | WTFPL 2 | https://github.com/openlibrecommunity/olcrtc/tree/f3ad8fb7c0d0fa981423f83269526fa94077c23d |
 | ByeDPI | 0.17.3 | Linux amd64/arm64, Windows amd64, Android | MIT | https://github.com/hufrea/byedpi/tree/v0.17.3 |
@@ -43,6 +43,8 @@ Sora их не изменяет. Архивы ByeDPI отдельно прове
 | --- | --- |
 | gRPC, protobuf для Go | Apache-2.0, BSD-3-Clause |
 | golang.org/x/sys | BSD-3-Clause |
+| refraction-networking/utls 1.8.2 | BSD-3-Clause, © 2009 The Go Authors |
+| andybalholm/brotli, klauspost/compress | MIT, BSD-3-Clause |
 | go-winio | MIT |
 | tailscale/wf с выравниванием из tailscale/wf#30, `third_party/wf` | BSD-3-Clause |
 | gopacket/gopacket 1.7.4 | BSD-3-Clause |
@@ -659,6 +661,21 @@ remain trademarks of their owners and only name the systems an extension runs on
 `app/assets/apps/*.svg` name the apps a mode carries: `steam.svg` comes from
 Simple Icons, the rest from gilbarbara/logos, both CC0-1.0. The marks remain
 trademarks of their owners.
+
+`app/assets/services/*.svg` name the services in the routes. They come from
+Simple Icons and, for `sberbank.svg`, Cryptocurrency Icons, both CC0-1.0, except
+three under the MIT licence quoted in this file: `yandex.svg` from Tabler Icons
+(Copyright (c) 2020-2026 Paweł Kuna), `avito.svg` from Custom Brand Icons
+(Copyright (c) 2026 elax46) and `ozon.svg` from theSVG (Copyright (c) 2025
+thesvg.org). The marks remain trademarks of their owners.
+
+`app/assets/marks/*` name the projects in the extensions section. Each is the
+project's own logo brought to one color: `xray.svg` from XTLS/Xray-docs-next
+(CC-BY-SA-4.0), `amnezia.svg` from amnezia-vpn/amnezia-client (GPL-3.0),
+`byedpi.svg` from dovecoteescapee/ByeDPIAndroid (GPL-3.0), `mahsa.webp` from
+GFW-knocker/MahsaNG (GPL-3.0), `mihomo.svg` traced from MetaCubeX/mihomo (MIT),
+`singbox.svg` redrawn from Leadaxe/sing-box-lx, `openwrt.svg` from
+openwrt/branding. The marks remain trademarks of their owners.
 
 ## Резервная копия настроек
 

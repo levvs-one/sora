@@ -8,11 +8,26 @@ Switch the mode on the home screen, under the connect button. The engine and pro
 | --- | --- | --- |
 | TUN, “VPN” on Android | all traffic of the device, subject to routes and rules | the default. Needed for games, calls and Telegram |
 | Proxy | programs that take the proxy from the system settings | when a browser is enough or TUN gets in the way of another program. Not available on Android |
+| Mixed | the same as in TUN, with a local proxy open beside it | one program or game works better through TUN, another through the proxy. Not available on Android |
 | Zapret | nothing, this bypasses blocks without a VPN | when you have no server, [more](bypass.md) |
 
-In Proxy mode a program may ignore the system proxy and connect directly. Calls and games usually need TUN. The proxy has no password: any program on the computer can use it and learn the address of the VPN server through it. TUN opens no such port. Sora restores your previous proxy settings when you disconnect.
+In Proxy mode a program may ignore the system proxy and connect directly. Calls and games usually need TUN. The proxy has no password: any program on the computer can use it and learn the address of the VPN server through it. TUN opens no such port, Mixed does. Sora restores your previous proxy settings when you disconnect.
 
 On Windows, GNOME and KDE Sora sets the system proxy itself. On Hyprland, Sway and XFCE copy “Proxy address” from the settings and enter it in the program you need.
+
+In Mixed mode Sora leaves the system proxy alone. Give the program that needs it the “Proxy address” from the settings, the others go through TUN by themselves.
+
+## Hotspot
+
+Settings, “Hotspot”. The computer or phone shares Wi-Fi, and everything that joins it reaches the internet through the VPN. That gives the VPN to a TV, a console and guests, with no Sora installed on them.
+
+- Sora makes up the network name and password, and you can change them. A QR code hands the password to a phone.
+- Band: 2.4, 5 or 6 GHz. Higher is faster, 2.4 GHz reaches farther.
+- Security: WPA2, WPA3 or both at once. Old devices do not know WPA3.
+- It needs TUN mode and a Wi-Fi adapter. If the internet comes over this same Wi-Fi, plug in a cable or a second adapter.
+- If the VPN drops, the internet of the joined devices stops.
+
+Only the bands and security your system can do are offered: before Windows 11 there is no WPA3. On Android the device joins the phone's network, and in the settings of that network it needs the proxy Sora shows. There is no hotspot on a Mac.
 
 ## Kill switch
 
@@ -46,7 +61,7 @@ Change the engine if a server does not connect or is unstable. If your choice do
 | mieru | no | no | yes |
 | NaiveProxy | yes | no | no |
 | olcrtc | yes | yes | yes |
-| Full Xray profile | no | yes | no |
+| Full provider config | yes, if it knows all of its servers | yes | yes, if it knows all of its servers |
 | TLS fragmentation | yes | yes | no |
 | Backup server in a group | no | no | yes |
 

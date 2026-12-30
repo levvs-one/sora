@@ -22,7 +22,7 @@ dest=$(cd "$dest" && pwd)
 
 found=0
 while read -r engine line_arch digest url; do
-	[[ -z "$engine" || "$engine" == \#* || "$line_arch" != "$arch" ]] && continue
+	[[ "$engine" != sing-box && "$engine" != xray || "$line_arch" != "$arch" ]] && continue
 	found=$((found + 1))
 	file="$work/$(basename "$url")"
 	curl --fail --location --silent --show-error --retry 3 --proto '=https' --output "$file" "$url"
@@ -55,10 +55,6 @@ while read -r engine line_arch digest url; do
 		unzip -o -q "$file" xray geoip.dat geosite.dat -d "$work/xray"
 		install -m 0755 "$work/xray/xray" "$dest/xray"
 		install -m 0644 "$work/xray/geoip.dat" "$work/xray/geosite.dat" "$dest/"
-		;;
-	*)
-		echo "engines.lock: unknown engine $engine" >&2
-		exit 1
 		;;
 	esac
 	echo "$engine $arch: verified"
@@ -94,7 +90,7 @@ if [[ "$arch" == win7-amd64 ]]; then
 		cd "$work/sing-box-source"
 		git fetch --quiet --depth 1 "${singbox_url%#*}" "$singbox_commit"
 		git -c advice.detachedHead=false checkout --quiet FETCH_HEAD
-		git submodule update --quiet --init --depth 1 submodules/wireguard-go submodules/sing-tun submodules/gvisor submodules/utls
+		git submodule update --quiet --init --depth 1 submodules/wireguard-go submodules/sing-tun submodules/gvisor submodules/utls submodules/sing-quic
 		patch --directory submodules/sing-tun --strip 1 --forward --quiet <"$here/sing-tun-win7.patch"
 		CGO_ENABLED=0 GOOS=windows GOARCH=amd64 GOAMD64=v1 "${go_win7[@]}" build -buildvcs=false -trimpath \
 			-tags "$(cat release/DEFAULT_BUILD_TAGS_OTHERS)" \
@@ -155,13 +151,13 @@ echo "$geoip_digest  $work/geoip.dat" | sha256sum --check --quiet --strict
 install -m 0644 "$work/geoip.dat" "$dest/geoip.dat"
 echo "geoip: verified"
 
-# The rule sets of core/routing/presets.go, as packaging/android/natives.sh
-# ships them. Without them sing-box downloads each one from GitHub through the
+# The rule sets of core/routing/presets.go and of the services a person can
+# choose, as packaging/android/natives.sh ships them. Without them sing-box downloads each one from GitHub through the
 # server on its first start and refuses to start when that download fails.
 # The core looks for them in <engines>/rules.
 mkdir -p "$dest/rules"
 read -r _ _ rules_commit rules_url < <(awk '$1 == "rule-set" && $2 == "geosite"' "$lock")
-for name in category-ads-all category-gov-ru category-bank-ru category-ru tld-ru yandex vk mailru category-ir category-tm cn; do
+for name in category-ads-all category-gov-ru category-bank-ru category-ru tld-ru category-ir category-tm cn $(bash "$here/../services.sh"); do
 	curl --fail --location --silent --show-error --retry 3 --proto '=https' \
 		--output "$dest/rules/geosite-$name.srs" "$rules_url/$rules_commit/geosite-$name.srs"
 done

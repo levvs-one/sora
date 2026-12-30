@@ -124,7 +124,7 @@ curl -fsSL https://github.com/levvs-one/sora/releases/latest/download/install.sh
 
 The script picks the package for your processor, checks its hash, and its signature when minisign is available, and asks for the password of the Mac: Sora installs a service that carries all traffic. The app opens by itself afterwards.
 
-You can also download `Sora-*-macos-arm64.pkg` (Apple processor) or `Sora-*-macos-amd64.pkg` (Intel) from the [releases page](https://github.com/levvs-one/sora/releases/latest). The package has no Apple signature yet, so macOS stops a double click. Open System Settings, Privacy & Security and press Open Anyway next to the name of the package. The command above needs no such step.
+You can also download `Sora-*-macos-arm64.pkg` (Apple processor) or `Sora-*-macos-amd64.pkg` (Intel) from the [releases page](https://github.com/levvs-one/sora/releases), from the newest release that has them. The package has no Apple signature yet, so macOS stops a double click. Open System Settings, Privacy & Security and press Open Anyway next to the name of the package. The command above needs no such step.
 
 What is installed:
 
