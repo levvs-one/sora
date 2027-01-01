@@ -92,7 +92,7 @@ What to try:
 
 - change the server: a server may accept the handshake but not pass traffic;
 - turn on “TLS fragmentation”: your provider may be cutting traffic after the connection;
-- check that TUN mode is on: in Proxy mode these two tests are skipped, because a direct connection would go outside the tunnel;
+- check that VPN mode is on: in Proxy mode these two tests are skipped, because a direct connection would go outside the tunnel;
 - if only “Tunnel DNS” fails, check the DNS preset in the settings.
 
 ## The internet does not work after Sora

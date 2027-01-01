@@ -6,16 +6,16 @@ Switch the mode on the home screen, under the connect button. The engine and pro
 
 | Mode | What goes through the VPN | When to choose it |
 | --- | --- | --- |
-| TUN, “VPN” on Android | all traffic of the device, subject to routes and rules | the default. Needed for games, calls and Telegram |
-| Proxy | programs that take the proxy from the system settings | when a browser is enough or TUN gets in the way of another program. Not available on Android |
-| Mixed | the same as in TUN, with a local proxy open beside it | one program or game works better through TUN, another through the proxy. Not available on Android |
+| VPN | all traffic of the device, subject to routes and rules | the default. Needed for games, calls and Telegram |
+| Proxy | programs that take the proxy from the system settings | when a browser is enough or VPN gets in the way of another program. Not available on Android |
+| Mixed | the same as in VPN, with a local proxy open beside it | one program or game works better through VPN, another through the proxy. Not available on Android |
 | Zapret | nothing, this bypasses blocks without a VPN | when you have no server, [more](bypass.md) |
 
-In Proxy mode a program may ignore the system proxy and connect directly. Calls and games usually need TUN. The proxy has no password: any program on the computer can use it and learn the address of the VPN server through it. TUN opens no such port, Mixed does. Sora restores your previous proxy settings when you disconnect.
+In Proxy mode a program may ignore the system proxy and connect directly. Calls and games usually need VPN. The proxy has no password: any program on the computer can use it and learn the address of the VPN server through it. VPN opens no such port, Mixed does. Sora restores your previous proxy settings when you disconnect.
 
 On Windows, GNOME and KDE Sora sets the system proxy itself. On Hyprland, Sway and XFCE copy “Proxy address” from the settings and enter it in the program you need.
 
-In Mixed mode Sora leaves the system proxy alone. Give the program that needs it the “Proxy address” from the settings, the others go through TUN by themselves.
+In Mixed mode Sora leaves the system proxy alone. Give the program that needs it the “Proxy address” from the settings, the others go through VPN by themselves.
 
 ## Hotspot
 
@@ -24,7 +24,7 @@ Settings, “Hotspot”. The computer or phone shares Wi-Fi, and everything that
 - Sora makes up the network name and password, and you can change them. A QR code hands the password to a phone.
 - Band: 2.4, 5 or 6 GHz. Higher is faster, 2.4 GHz reaches farther.
 - Security: WPA2, WPA3 or both at once. Old devices do not know WPA3.
-- It needs TUN mode and a Wi-Fi adapter. If the internet comes over this same Wi-Fi, plug in a cable or a second adapter.
+- It needs VPN mode and a Wi-Fi adapter. If the internet comes over this same Wi-Fi, plug in a cable or a second adapter.
 - If the VPN drops, the internet of the joined devices stops.
 
 Only the bands and security your system can do are offered: before Windows 11 there is no WPA3. On Android the device joins the phone's network, and in the settings of that network it needs the proxy Sora shows. There is no hotspot on a Mac.
@@ -39,7 +39,7 @@ If a VPN drops, programs usually carry on directly, and your internet provider s
 | Strict kill switch | always, even after you quit Sora or restart | Windows, Linux |
 | System blocking | always, while it is on in the phone settings | [Android](android.md#kill-switch) |
 
-“Internet only through VPN” is on from the start in TUN mode, the strict mode is off. On Linux containers, virtual machines and a shared connection are covered too. With the ordinary kill switch the local network, such as your router and printer, stays available. The strict one blocks it too.
+“Internet only through VPN” is on from the start in VPN mode, the strict mode is off. On Linux containers, virtual machines and a shared connection are covered too. With the ordinary kill switch the local network, such as your router and printer, stays available. The strict one blocks it too.
 
 The strict mode leaves the computer without internet until the VPN is connected. To get the internet back, open Sora and turn the switch off. This works after a restart as well: the app talks to the service inside the computer and needs no network for it.
 
@@ -71,7 +71,7 @@ If you choose sing-box by hand on a computer, Sora asks for consent: it needs a 
 
 ## TUN stack
 
-Decides who processes the packets of the virtual network card. The setting is in Settings, “Advanced”, and appears in TUN mode if you chose mihomo by hand, and on Linux also for Xray.
+Decides who processes the packets of the virtual network card. The setting is in Settings, “Advanced”, and appears in VPN mode if you chose mihomo by hand, and on Linux also for Xray.
 
 | Stack | What is special |
 | --- | --- |

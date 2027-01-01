@@ -34,7 +34,7 @@ Press a row to move it to another list, delete it or send it through another ser
 
 Rules apply after a short pause, and the VPN reconnects by itself.
 
-On Android apps are chosen not by rules but in a [separate list](android.md#which-apps-use-the-vpn). With Xray in TUN mode, program rules can only use “Direct” and “Block”.
+On Android apps are chosen not by rules but in a [separate list](android.md#which-apps-use-the-vpn). With Xray in VPN mode, program rules can only use “Direct” and “Block”.
 
 ## Ad blocking
 

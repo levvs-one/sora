@@ -40,5 +40,5 @@ The formats are LOG, TXT, JSON, JSONL, CSV, XML, ZIP and GZIP. ZIP adds a servic
 ## More on a computer
 
 - **HTTP diagnostics**: requests of the built-in browser in HAR format, without response contents and cookies.
-- **Packet capture**: 10 seconds of the Sora adapter's traffic in PCAPNG format. Needs TUN mode.
+- **Packet capture**: 10 seconds of the Sora adapter's traffic in PCAPNG format. Needs VPN mode.
 - **Windows events**: records of the Sora service for the last day.

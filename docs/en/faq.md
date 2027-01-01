@@ -2,9 +2,9 @@
 
 If something is broken, see [troubleshooting](troubleshooting.md).
 
-## How does TUN mode differ from the system proxy?
+## How does VPN mode differ from the system proxy?
 
-TUN sends all traffic of the device through the VPN, subject to routes and rules. The system proxy works only for programs that read it from the system settings. When to choose which is described in [modes](modes.md#modes).
+VPN sends all traffic of the device through the VPN, subject to routes and rules. The system proxy works only for programs that read it from the system settings. When to choose which is described in [modes](modes.md#modes).
 
 ## What does my VPN provider see?
 

@@ -50,9 +50,11 @@ The Windows installer has no certificate yet, so SmartScreen may warn about an u
 
 - **Servers.** Subscriptions, single links, QR codes and Xray JSON. Remaining traffic and the end date are in plain sight.
 - **Protocols.** VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, WireGuard and AmneziaWG, with REALITY and XHTTP.
-- **Modes.** All traffic through the VPN, the system proxy only, or getting past blocks without a server.
+- **Modes.** VPN, proxy, both at once, or Zapret without a server. Zapret also works together with the VPN.
 - **Kill switch.** When the VPN drops, nothing goes around it. Strict mode on Windows, Mac and Linux holds even after you quit Sora and restart.
 - **Routes.** Sites, addresses and programs: through the VPN, directly or blocked.
+- **Games.** A server, DNS and path of its own for every game, and no needless notifications. It can turn on together with the game.
+- **Hotkeys.** For any action and any server, over every window.
 - **Checks.** Speed, DNS and IPv6 leaks, connections by program.
 - **Devices.** Subscriptions and settings move between your computers over the local network, without an account.
 - **Extensions.** A catalog of signed extensions, each asks only for the permissions it needs.

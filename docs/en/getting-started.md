@@ -52,6 +52,8 @@ On Android the VPN keeps working after you close the app. You can control it fro
 | Ctrl+B | expand the side panel, or open the menu in a narrow window |
 | Esc | close the dialog or go back |
 
+You can change these and add your own for other actions: [hotkeys](settings.md#hotkeys).
+
 ## What next
 
 - Some sites should open without the VPN: [routes and rules](routing.md).

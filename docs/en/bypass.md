@@ -20,7 +20,14 @@ Each system uses its own tool inside: tpws from the zapret project on Linux, Bye
 
 ## Together with a VPN
 
-Linux and Android have the “DPI bypass for direct traffic” switch. It passes through the bypass only what your [routes](routing.md) send outside the VPN. If all traffic goes through the VPN, it makes no difference.
+Chosen sites can open through Zapret while everything else goes through the VPN. YouTube then spends none of your subscription's traffic and runs at the speed of your own connection. This works on Windows, Linux and Android.
+
+Turn on “Zapret together with VPN” in Modes or in Routes. The list starts with YouTube and Discord; add other sites and services in Routes, under “Through Zapret”.
+
+- Sites that your [routes](routing.md) send directly also pass through Zapret.
+- Zapret reshapes only TCP. Discord voice and other UDP of the listed sites stays in the VPN.
+- Listed sites see your real address, not the server's.
+- If a site does not open through Zapret, take it off the list and it goes through the VPN.
 
 ## Adjusting the method
 

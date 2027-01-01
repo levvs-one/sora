@@ -33,6 +33,34 @@ Roughly in the same order as in the app. “Reset settings” at the bottom of t
 | Protocol line | the protocol under the server name | off |
 | Show guide again | five steps for a newcomer | |
 
+## Game mode
+
+The joystick in the corner of Home opens the game mode menu. A long press or the right mouse button turns the mode on and off at once.
+
+In the menu you choose what changes for the time of the game. Every line starts at “Keep as is”. When the mode is turned off, everything goes back to what it was. A setting you change by hand during a game keeps its new value.
+
+| Setting | What it does |
+| --- | --- |
+| Ping and jitter | the delay to the check address and how much it jumps, while the menu is open |
+| Games (computer) | where the traffic of each game goes: as usual, directly, through the VPN or through another server |
+| Other traffic (computer) | everything but the games: as usual, directly or through the VPN |
+| Turn on with a game (computer) | the mode turns on when a game from the list runs and off when it ends |
+| Server, mode, engine, TUN stack, DNS, IPv6, ads, fragmentation | the values for the time of the game |
+| Stay on one server | Sora does not move to another server by itself |
+| VPN when it turns on | connect or disconnect together with the mode. It returns to what it was afterwards |
+| Notifications | keep all, only those about the connection, or none |
+| Hold updates back | Sora neither checks for updates nor installs them while the mode is on |
+| Hide the Sora window (computer) | the window goes to the tray |
+| Engine priority (Windows) | the engine gets the processor before other programs |
+
+## Hotkeys
+
+On a computer any action can have keys: the connection, servers, modes, engines, switches, routes, sections. A single server can have its own too.
+
+Press a line, then the keys you want, then “Save”. “Everywhere” works while another program or a game is open, “Only in Sora” works in its window. An action can have several combinations, and one combination can do several actions in a row.
+
+If another program holds a combination, the line turns red. On Wayland the desktop gives out the “Everywhere” keys and asks you first. If the desktop cannot do that, the keys work only in the Sora window. On a Mac they also work only in the window for now.
+
 ## Sync and backup
 
 | Setting | What it does | Default |
