@@ -37,15 +37,14 @@ Roughly in the same order as in the app. “Reset settings” at the bottom of t
 
 The joystick in the corner of Home opens the game mode menu. A long press or the right mouse button turns the mode on and off at once.
 
-In the menu you choose what changes for the time of the game. Every line starts at “Keep as is”. When the mode is turned off, everything goes back to what it was. A setting you change by hand during a game keeps its new value.
+In the menu you choose what changes for the time of the game. A line shows the value that will be in force during a game. If it differs from the usual one, a round arrow beside it brings the usual one back. On a computer the icons of your games stand under the graph: “All games” holds the common settings, and each game can have its own, which go over the common ones while that game runs. When the mode is turned off, everything goes back to what it was. A setting you change by hand during a game keeps its new value.
 
 | Setting | What it does |
 | --- | --- |
-| Ping and jitter | the delay to the check address and how much it jumps, while the menu is open |
-| Games (computer) | where the traffic of each game goes: as usual, directly, through the VPN or through another server |
-| Other traffic (computer) | everything but the games: as usual, directly or through the VPN |
+| Graph, ping and jitter | the delay to the check address once a second and how much it jumps, while the menu is open. A red bar had no answer |
+| Game traffic (computer) | where the traffic of the chosen game goes: as usual, directly, through the VPN or through another server |
 | Turn on with a game (computer) | the mode turns on when a game from the list runs and off when it ends |
-| Server, mode, engine, TUN stack, DNS, IPv6, ads, fragmentation | the values for the time of the game |
+| Server, mode, engine, TUN stack, routes, DNS, IPv6, ads, fragmentation | the values for the time of the game |
 | Stay on one server | Sora does not move to another server by itself |
 | VPN when it turns on | connect or disconnect together with the mode. It returns to what it was afterwards |
 | Notifications | keep all, only those about the connection, or none |
@@ -100,8 +99,8 @@ The finer settings are on a screen of their own: Settings, “Advanced”.
 | --- | --- | --- |
 | Method | [how to measure](servers.md#ping) | Auto |
 | Test address | the site opened through the server | `www.gstatic.com` |
-| Wait | how long to wait for an answer: 2, 5 or 10 seconds | up to Sora |
-| Auto-switch on degradation | [leaves a server that does not answer](servers.md#if-a-server-stops-working) | off |
+| Timeout | how long to wait for an answer: 2, 5 or 10 seconds | up to Sora |
+| Leave a bad server | [leaves a server that does not answer](servers.md#if-a-server-stops-working) | off |
 
 ### Diagnostics
 

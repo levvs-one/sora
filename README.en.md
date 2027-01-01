@@ -9,7 +9,7 @@
 
 A VPN client for Windows, Mac, Linux, Android and routers.<br>Paste a subscription link and press the sign.
 
-[**Download**](https://sora.it.com/en/download/) &nbsp;&nbsp; [Docs](https://sora.it.com/en/docs/) &nbsp;&nbsp; [Changelog](CHANGELOG.md) &nbsp;&nbsp; [Русский](README.md)
+[**Download**](https://sora.it.com/en/download/) &nbsp;&nbsp; [Docs](https://sora.it.com/en/docs/) &nbsp;&nbsp; [Changelog](CHANGELOG.md) &nbsp;&nbsp; [Donate](https://sora.it.com/en/support/) &nbsp;&nbsp; [Русский](README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/sora-dark-en.png">

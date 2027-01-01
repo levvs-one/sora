@@ -1,44 +1,68 @@
 # Routes, rules and DNS
 
-Routes decide what goes through the VPN and what goes directly. Sora checks them in order: [custom rules](#custom-rules), ad blocking, the chosen route. Everything else goes through the VPN.
+Routes decide what goes through the VPN and what goes directly. They are a list of rules: Sora checks them from top to bottom and the first match decides. Anything that matches none of them goes where the “Other traffic” row sends it.
+
+Settings, “Routes”.
 
 ## Ready routes
 
-Settings, “Routes”. Choose the main thing at the top: “Everything through VPN”, “A country direct” or “Only the chosen through VPN”. The default is “Everything through VPN”. With any route the local network goes directly.
+Rules live in profiles. Change the profile in the “Profile” row; the default is “Everything through VPN”. In any profile the local network goes directly unless your own rule sends it elsewhere.
 
-“Only the chosen through VPN” sends what you marked through the VPN and the rest directly. The country lists are behind the “A country direct” row:
-
-| Route | What goes directly |
+| Profile | What is in it |
 | --- | --- |
-| Everything through VPN | only the local network |
+| Everything through VPN | only the local network goes directly |
+| Only the chosen through VPN | everything else goes directly, and what you add goes through the VPN |
 | Russia direct | Russian domains, government services, banks, Yandex, VK, Mail.ru and Russian IP addresses |
 | Iran, China, Turkmenistan direct | sites from the country's list and its IP addresses |
 | Belarus, Kazakhstan, Ukraine, Uzbekistan, Turkey direct | the country's domains, such as `.by` or `.kz`, and its IP addresses |
 
-The button at the end of the row shows what is inside. When you change a ready route, Sora makes your own copy and leaves the ready one as it was. “Restore official list” returns the copy to its original state.
+You can change a ready profile in place. “Reset” in the menu next to it brings it back to its original state. The same menu has a duplicate and “Copy link”. The plus at the top makes a new profile or takes one from the clipboard.
 
 Directly means that the site sees your real address and your internet provider sees where you go. Many Russian services let you in only this way.
 
 ## Custom rules
 
-The same screen has three lists: “Through VPN”, “Direct” and “Blocked”. Press the plus of the one you need and mark services such as Telegram, YouTube or Steam, installed programs, or enter your own:
+The plus on the “Routes” screen makes a rule. It says where to send the traffic: through the VPN, directly, block it or, where Zapret is available, through Zapret. A rule through the VPN can have a server of its own.
+
+Then come the conditions. If there are several, all of them must match.
+
+- “Sites and addresses”: services such as YouTube and Telegram, countries, torrents, ready categories, a list by link or whatever you type. You can paste many lines at once.
+- “Programs”: running and installed ones, on a computer only.
+- “Ports”: `443`, `8000-9000` or several separated by commas.
+- “Protocol”: TCP or UDP.
 
 | What to enter | Example | What matches |
 | --- | --- | --- |
 | Site | `example.com` | the site and all its subdomains |
 | This address only | `full:example.com` | the site without subdomains |
+| A word in the address | `keyword:track` | every site with this word |
+| Regular expression | `regexp:^img[0-9]+\.` | the sites it matches |
 | IP or network | `203.0.113.5`, `10.0.0.0/8` | the address or the whole network |
-| Program | `Telegram.exe`, `telegram-desktop` | all traffic of the program |
+| Ready category | `geosite:category-games`, `geoip:de` | the sites of a category or the addresses of a country |
 
-Press a row to move it to another list, delete it or send it through another server. You can also create a rule from a connection in the “Connections” section.
+A new rule takes its place by itself: the narrower it is, the higher it stands. Drag the dots at the end of a row to change the order. A rule that is off stays in the list and does nothing.
 
-Rules apply after a short pause, and the VPN reconnects by itself.
+You can also create a rule from a connection in the “Connections” section. Rules apply after a short pause, and the VPN reconnects by itself.
 
-On Android apps are chosen not by rules but in a [separate list](android.md#which-apps-use-the-vpn). With Xray in VPN mode, program rules can only use “Direct” and “Block”.
+On Android apps are chosen not by rules but in a [separate list](android.md#which-apps-use-the-vpn). With Xray in VPN mode, program rules can only use “Direct” and “Block”. sing-box and Xray recognise torrents; mihomo does not tell them apart.
+
+### List by link
+
+Any plain text behind an `https://` link will do, with one site or address on a line. Sora understands lists of domains and networks, hosts files, filters such as `||example.com^`, Clash rules and the v2fly domain list. It refreshes the list when you connect, at most once a day, and the fresh one takes effect from the next connection. If the link does not open, the previous copy keeps working.
+
+### Rules from other programs
+
+Copy the routes from Happ, v2rayN, Xray, sing-box, Clash, Surge or Shadowrocket, open “Profile”, the plus, “Paste from clipboard”. Sora shows the rules before adding them and says how many did not fit. The routes of your provider are in the same place and never turn on by themselves.
+
+“Copy link” gives a `sora://routes/` link with all the rules of the profile. It holds no servers.
+
+## Check an address
+
+“Routes”, “Check an address”. Type a site or an IP, or paste a link. Sora shows where such a connection would go and which rule sends it there. Press the rule to open it. On a computer you can name a program. The check does not connect to the site; Sora only looks up its address when a rule asks for it.
 
 ## Ad blocking
 
-“Block ads” closes known advertising and tracking domains. It is on by default. Ads that come from the same address as the content itself, as in YouTube videos, cannot be removed this way. If blocking broke a site, add your own rule for it: your rule wins.
+“Block ads” closes known advertising and tracking domains. It is on by default and stands in the list like any other rule, so you can move it too. Ads that come from the same address as the content itself, as in YouTube videos, cannot be removed this way. If blocking broke a site, add your own rule for it: it will stand higher.
 
 ## DNS
 

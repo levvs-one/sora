@@ -28,20 +28,20 @@ Change the method in Settings, “Advanced”, “Ping”:
 
 | Method | What it tests |
 | --- | --- |
-| Auto | through the engine, or a plain connection where that is impossible |
-| Through the engine | a real request through the server. Shows that the VPN actually works |
-| Connection only | whether the server port is reachable |
-| TLS handshake | the connection and the start of encryption |
-| ICMP (ping) | an ordinary ping. Some working servers do not answer it |
+| Auto | through the VPN, or TCP where that is impossible |
+| Through the VPN | a real request through the server. Shows that the VPN actually works |
+| TCP | whether the server port is reachable |
+| TLS | the connection and the start of encryption |
+| ICMP | an ordinary ping. Some working servers do not answer it |
 
-A low delay with “Connection only” does not yet mean that the server passes traffic.
+A low delay with “TCP” does not yet mean that the server passes traffic.
 
 ## If a server stops working
 
 There are two settings, and they do different things:
 
 - **Switch on failure.** For server groups: when the current server does not answer, the connection moves to the next one in the same group. On by default.
-- **Auto-switch on degradation.** Once a minute checks the server that carries your traffic and leaves a server that does not answer for the best one, at most once every 10 minutes. This also applies to a server you chose by hand. Off by default.
+- **Leave a bad server.** Once a minute checks the server that carries your traffic and leaves a server that does not answer for the best one, at most once every 10 minutes. This also applies to a server you chose by hand. Off by default.
 
 ## Server menu
 

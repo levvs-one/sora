@@ -9,7 +9,7 @@
 
 VPN-клиент для Windows, Mac, Linux, Android и роутеров.<br>Вставьте ссылку подписки и нажмите на знак.
 
-[**Скачать**](https://sora.it.com/download/) &nbsp;&nbsp; [Документация](https://sora.it.com/docs/) &nbsp;&nbsp; [Что нового](CHANGELOG.md) &nbsp;&nbsp; [English](README.en.md)
+[**Скачать**](https://sora.it.com/download/) &nbsp;&nbsp; [Документация](https://sora.it.com/docs/) &nbsp;&nbsp; [Что нового](CHANGELOG.md) &nbsp;&nbsp; [Поддержать](https://sora.it.com/support/) &nbsp;&nbsp; [English](README.en.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/sora-dark-ru.png">
